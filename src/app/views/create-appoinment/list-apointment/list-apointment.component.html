@@ -1,0 +1,192 @@
+<!-- <div class="container-fluid" style="width: 95%;">
+    <div class="row pt-5">
+       <div class="col-12 appointment_row_new pt-4 a pr-3">
+          <div class="row">
+             <div class="col-xl-6 col-lg-6 col-md-6 col-12">
+                <div class="mb-4 cre_apt">
+                   <span class="create_apt_title">Appointment List</span>
+                </div>
+             </div>
+             <div class="col-xl-3 col-lg-3 col-md-3 col-12 pl-1" style="text-align: end;">
+               <div class="form-group has-search pt-2">
+                  <span class="fa fa-search fa-2x form-control-feedback">
+                  </span>
+                  <input type="text" class="form-control searchbox" placeholder="" [(ngModel)]="searchTerm">
+               </div>
+             </div>
+             <div class="col-xl-3 col-lg-3 col-md-3 col-12" style="text-align: left;">
+               <div class="mb-4" >
+                  <button class="btn btn_addnew"  (click)="add()">
+                  <img src="../assets/images/add.png">
+                  Add New</button>
+               </div>
+            </div>
+          </div>
+       </div>
+       <div class="col-12 appointment_row1">
+          <table class="table table-borderless table-responsive1 apoointment_table">
+             <thead>
+                <tr>
+                   <th style="min-width: unset;">Sr.No</th>
+                   <th>Visitor Name</th>
+                   <th>Visitor Firm</th>
+                   <th>Visit Date</th>
+                   <th>Visit Time</th>
+                   <th style="text-align: right;"> Edit / Delete</th>
+                </tr>
+             </thead>
+             <tbody>
+                <tr class="apoointment_tablerow" *ngFor="let data of appoinmentList | filter:searchTerm | paginate: {itemsPerPage: 10, currentPage: page, totalItems: totalRecords } ; let i=index">
+                  <td> {{(page-1) * 10 + i + 1}}</td>
+                   <td>{{data.visiName}}</td>
+                   <td>{{data.visiCompany}}</td>
+                   <td *ngIf="data.appDatefrom==data.appDateTo ">{{data.appDatefrom | date:'dd-MM-yyyy'}}</td>
+                   <td *ngIf="data.appDatefrom!=data.appDateTo ">{{data.appDatefrom | date:'dd-MM-yyyy'}}&nbsp;to &nbsp;{{data.appDateTo | date:'dd-MM-yyyy'}}</td>
+                   <td *ngIf="data.appTimefrom!='1900-01-01T00:00:00'">{{data.appTimefrom | date:'hh:mm a'}}&nbsp;to &nbsp;{{data.appTimeto | date:'hh:mm a'}}</td>
+                   <td *ngIf="data.appTimefrom=='1900-01-01T00:00:00'">--</td>
+             
+                   <td>
+                      <div style="text-align: right;">
+                         <img src="../assets/images/Subtraction 4.png" class="check_icon" (click)="edit(data.appID,data.covisiid)">
+                         <img src="../assets/images/Icon ionic-md-close-circle.png" class="check_icon" (click)="delete(data.appID)">
+                      </div>
+                   </td>
+                </tr>
+           
+             </tbody>
+          </table>
+          <pagination-controls
+          (pageChange)="pageChanged($event)"
+          (pageBoundsCorrection)="pageChanged($event)"
+          maxSize="9"
+          directionLinks="true"
+          autoHide="true"
+          responsive="true"
+          previousLabel="Previous"
+          nextLabel="Next"
+          screenReaderPaginationLabel="Pagination"
+          screenReaderPageLabel="page"
+          screenReaderCurrentLabel="You're on page">
+    </pagination-controls>
+       </div>
+    </div>
+ </div>
+ -->
+
+
+
+ <!-- new Design -->
+<div class="container-fluid mt-4" style="width: 95%;">
+	
+	<div class="row">
+	
+		<!-- <div style="margin: 0px;padding: 0px;align-items: space-between;" class="col-lg-12">
+			<h4 style="margin: 0px;padding: 0px;color:#0834C9;">Branch List</h4>
+			
+				<button  class="btn btn_addnew" (click)
+				="addNew()"> <img src="../assets/images/add.png" style="cursor: pointer;margin: 0px;padding: 0px;" > Add New</button>
+		
+		</div> -->
+		
+		<div class="col-md-5 col-12">
+			<!-- <img src="assets/images/leftarrow.png" alt=""  height="40px" style="margin: 0px;padding: 0px;margin-bottom: 5px;"  (click)="goBack()"> -->
+			<h5 style="margin: 0px;padding: 0px;margin-left: 10px;margin-top: 30px !important;color:#0834C9;display: inline;">Invited Visitor's List</h5>
+		</div>
+		<div class="col-md-7 col-12 mt-1" style="text-align: end;">
+	
+			<div class="form-group has-search mr-2" style="display: inline-block;" >
+				<!-- <span class="fa fa-search fa-lg form-control-feedback" style="padding-left: 10px;">
+				</span> -->
+            <span class=" form-control-feedback" >
+            
+                   <img src="assets/img/search.png" alt="" class="form-control-feedback" style="height: 20px;margin-left: 10px;width: 19px; margin-top: 10px;">
+				</span>
+				<!-- <input type="text" class="form-control searchbox" style="padding-left: 40px;"  placeholder="Search"  [(ngModel)]="searchTerm" > -->
+				<input type="text" class="form-control searchbox" style="padding-left: 40px;font-size: 13px;"  placeholder="Search"  [(ngModel)]="searchTerm" >
+         </div>
+	
+			<button class="btn btn_addnew " (click)="add()"> <img src="assets/images/plus.png" style="cursor: pointer;height: 20px;padding-right: 10px;" ><span style="color:  #8F9BBA;
+	;">Add New</span></button>
+		<button  *ngIf="roleName!='User'" class="btn btn_addnew " style="margin-left: 10px;" (click)
+		="gotoBulkUpload()"> <img src="../assets/img/bulk.png" style="cursor: pointer;height: 20px;margin-left: 10px;" ><span style="color:  #8F9BBA;padding-left: 10px
+;">Bulk Upload</span></button>
+	<!-- <div class="mb-1" style="display: inline;">
+		<button class="btn btn_addreport" (click)="getEmpExcel()">
+		<img src="../assets/img/bulk.png" height="30">
+	   <span style="font-size: 13px;"> &nbsp;Excel</span></button>
+	 </div> -->
+		</div>
+	
+	</div>
+	
+	<!-- <div class="col-12 appointment_row1 mt-3"> -->
+		<table class="table table-borderless table-responsive1 mt-3 ">
+			<thead style="background-color: #0035c8;color: #fff;">
+				<tr>
+					<tr>
+                  <th style="max-width: 20px;text-align: center;">Sr.No</th>
+                  <th>Visitor Details</th>
+                  <th>Host Details</th>
+                  <!-- <th>Visitor Firm</th> -->
+                  <th>Visit Date</th>
+                  <!-- <th>Visit Time</th> -->
+                  <th style="text-align: center;">View</th>
+					<th style="text-align: center;">Edit</th>
+             
+					<th style="text-align: center;">Delete</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr class="apoointment_tablerow" *ngFor="let data of appoinmentList | filter:searchTerm | paginate: {itemsPerPage: 10, currentPage: page, totalItems: totalRecords } ; let i=index">
+               <td style="max-width: 20px;text-align: center;"> {{(page-1) * 10 + i + 1}}</td>
+               <td style="line-height: 1.2;">{{data.visiName}} {{data.covisiCount >0 ? '+' + data.covisiCount:''}} <br><small style="color: #b3b3b3;">{{data.visiCompany}}</small>  <br><small style="color: #b3b3b3;">{{data.visiMobileNo}}</small>   </td>
+               <td style="line-height: 1.2;">{{data.hostName}}  <br><small style="color: #b3b3b3;">{{data.deptName}}</small></td>
+               <!-- <td>{{data.visiCompany}}</td> -->
+               <!-- <td *ngIf="data.appDatefrom==data.appDateTo ">{{data.appDatefrom | date:'dd-MM-yyyy'}} <br><small style="color: #b3b3b3;">{{data.appTimefrom | date:'hh:mm a'}}&nbsp;to &nbsp;{{data.appTimeto | date:'hh:mm a'}}</small></td>
+               <td *ngIf="data.appDatefrom!=data.appDateTo ">{{data.appDatefrom | date:'dd-MM-yyyy'}}&nbsp;to &nbsp;{{data.appDateTo | date:'dd-MM-yyyy'}} <br><small style="color: #b3b3b3;">{{data.appTimefrom | date:'hh:mm a'}}&nbsp;to &nbsp;{{data.appTimeto | date:'hh:mm a'}}</small></td> -->
+               <td style="line-height: 1.2;" *ngIf="data.appDatefrom == data.appDateTo">
+                  {{ data.appDatefrom | date:'dd MMM yyyy' }} 
+                  <br>
+                  <small style="color: #b3b3b3;">
+                    {{ data.appTimefrom | date:'hh:mm a' }}&nbsp;to&nbsp;{{ data.appTimeto | date:'hh:mm a' }}
+                  </small>
+                </td>
+                
+                <td style="line-height: 1.2;"  *ngIf="data.appDatefrom != data.appDateTo">
+                  {{ data.appDatefrom | date:'dd MMM yyyy' }}&nbsp;to&nbsp;{{ data.appDateTo | date:'dd MMM yyyy' }}
+                </td>
+                
+               <!-- <td *ngIf="data.appTimefrom!='1900-01-01T00:00:00'">{{data.appTimefrom | date:'hh:mm a'}}&nbsp;to &nbsp;{{data.appTimeto | date:'hh:mm a'}}</td> -->
+               <!-- <td *ngIf="data.appTimefrom=='1900-01-01T00:00:00'">--</td> -->
+               <td style="text-align: center;">
+						<img  src="assets/img/eye.png" height="16px" class="check_icon" (click)="ViewVisitor(data.appID,data.covisiid)"> 
+					</td>
+               <!-- <td style="text-align: center;">
+						<img  src="assets/img/eye.png" height="16px" class="check_icon" (click)="edit(data.appID,data.covisiid)"> 
+					</td> -->
+               <td style="text-align: center;">
+						<img  *ngIf="!data.inDate" src="assets/img/fi-sr-pencil.png" height="16px" class="check_icon" (click)="edit(data.appID,data.covisiid)"> 
+                  <img  *ngIf="data.inDate" src="assets/img/fi-sr-pencil (1).png" height="16px" class="check_icon" > 
+					</td>
+           
+
+					<td style="text-align: center;">
+	
+						<img  *ngIf="!data.inDate" src="../assets/img/delete.png" class="check_icon"  height="16px" (click)="delete(data.appID)"> 
+                  <img  *ngIf="data.inDate" src="../assets/img/Vector (5) 4.png" class="check_icon"  height="16px" > 
+					
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<pagination-controls (pageChange)="pageChanged($event)" (pageBoundsCorrection)="pageChanged($event)" maxSize="9" directionLinks="true" autoHide="true" responsive="true" previousLabel="Previous" nextLabel="Next" screenReaderPaginationLabel="Pagination" screenReaderPageLabel="page" screenReaderCurrentLabel="You're on page"> </pagination-controls>
+	
+		<!-- <div class="m-2" style="text-align-last: right;">
+			<button (click)="NextPath()" class="btn btn-primary">Next  <img src="/assets/img/right.png" alt="" style="height: 20px;" ></button>
+		 </div>
+		 -->
+		
+	<!-- </div> -->
+	
+	
+	</div>

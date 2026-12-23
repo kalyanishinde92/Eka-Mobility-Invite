@@ -1,0 +1,22 @@
+.rounded {
+  border-radius: 1.875rem!important;
+}
+
+.shadow {
+  box-shadow: 0 .5rem 1rem rgba(68,177,255,0.5)!important;
+}
+
+.border {
+  border: 0px solid #dee2e6!important;
+}
+
+.table td, .table th {
+  padding: .75rem;
+  vertical-align: top;
+  border-top: 1px solid rgba(222,226,230,0);
+  border-right: 1px solid rgba(222,226,230,0);
+}
+
+.table td, .table th {
+}
+

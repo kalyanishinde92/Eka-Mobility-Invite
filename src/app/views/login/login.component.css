@@ -1,0 +1,174 @@
+body {
+    background-color: #f2f5ff;
+}
+
+form {
+    max-width: 400px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.form-group input {
+    border-radius: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+a {
+    font-size: 0.875rem;
+    color: #007bff;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+.cover-img {
+    /* width: 100%; */
+    /* height: 100%; */
+    height: 450px;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* old css */
+/* input[type="text"],
+input[type="password"] {
+margin: 0.5rem auto;
+background: #fff;
+backdrop-filter: blur(4px);
+-webkit-backdrop-filter: blur(4px);
+border-radius: 10px;
+border: 1px solid rgba(255, 255, 255, 0.18);
+padding: 1.4em;
+outline: none;
+}
+input[type="text"]:focus,
+input[type="password"]:focus {
+background-color: #fff;
+color: #6a7b8e;
+}
+input[type="submit"] {
+background: black;
+color: white;
+border-radius: 5px;
+margin: 0.5rem auto;
+padding: 0.5rem;
+border: none;
+}
+input[type="submit"]:active {
+transform: scale(0.95);
+}
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+color: #6a7b8e;
+} */
+
+
+
+
+
+
+/* * {
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+     font-family: "Segoe UI";
+    margin: 0;
+    padding: 0;
+    }
+    .flex-column-centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    }
+    .login-comps {
+    background-color: hsla(206, 89%, 99%, 0.6);
+    padding: 1.5em;
+    color: white;
+    border-radius: 12px;
+    }
+    form {
+    padding: 20px 0;
+    position: relative;
+    z-index: 2;
+    }
+    input[type="text"],
+    input[type="password"] {
+    margin: 0.5rem auto;
+    background: #fff;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 1.4em;
+    outline: none;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+    background-color: #fff;
+    color: #6a7b8e;
+    }
+    input[type="submit"] {
+    background: black;
+    color: white;
+    border-radius: 5px;
+    margin: 0.5rem auto;
+    padding: 0.5rem;
+    border: none;
+    }
+    input[type="submit"]:active {
+    transform: scale(0.95);
+    }
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+    color: #6a7b8e;
+    }
+   
+    .field-icon {
+        float: right;
+        margin-left: -30px;
+        position: relative;
+        z-index: 2;
+        color: rgb(110, 106, 106);
+        margin-top: -40px;
+      }
+ */
+
+
+ .field-icon {
+    float: right;
+    margin-right: 10px;
+    margin-left: -10px;
+    position: relative;
+    z-index: 2;
+    color: rgb(110, 106, 106);
+    margin-top: -30px;
+  }
+
+  .loginbtn{
+    padding: 7px 58px;
+    background-color: #0032b3;
+    color: #fff;
+    border-radius: 12px;
+
+  }
+  .loginbtn:hover{
+
+    background-color: #1c54e0;
+ 
+
+  }
+
+      /* old css */
+      /*  */

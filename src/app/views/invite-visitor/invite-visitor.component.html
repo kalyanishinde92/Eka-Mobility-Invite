@@ -1,0 +1,2267 @@
+<div class="container-fluid mt-3 pt-3" style="width: 98%;display: none;">
+   <div class="">
+      <div class="">
+         <div class="container-fluid visi_main_container">
+
+            <div class="row justify-content-center main_tabbody">
+               <div class="col-lg-2 col-md-4 col-12  left_tabs">
+                  <ul class="nav nav-pills flex-column pt-4" id="myTab" role="tablist">
+
+                     <li class="nav-item">
+                        <a class="nav-link active" id="contact-tab" (click)='goToDetail()'
+                           style="cursor: pointer;">Visitor Details &nbsp;</a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" id="profile-tab">Appointment Details&nbsp;</a>
+                     </li>
+                     <li class="nav-item" *ngIf="roleName=='Admin'">
+                        <a class="nav-link" id="appoinment-tab" (click)='goToBulkUpload()'
+                           style="cursor: pointer;">Appoinment Bulk Upload&nbsp;</a>
+                     </li>
+
+                  </ul>
+               </div>
+
+               <div class="col-lg-10 col-md-8  col-12" style="padding: 0;">
+                  <form [formGroup]="addAppointmentForm">
+                     <div class="tab-content" id="myTabContent">
+
+
+                        <div class="tab-pane fade show active" *ngIf="visitorDetail && !bulkUpload">
+                           <div class="row">
+                              <div class="col-lg-11 col-md-6 col-12 text-center">
+
+                                 <h5 class="visitor_head pt-5 pb-4  text-center">Visitor Details</h5>
+                              </div>
+                              <div class="col-lg-1 col-md-6 col-12">
+                                 <button type="button" class="close" (click)="back()"><img
+                                       src="../assets/images/Back.png" class="close_icon"></button>
+                              </div>
+                           </div>
+
+                           <div class="row">
+                              <div class="col-lg-1 col-md-0 col-12"></div>
+                              <div class="col-lg-5 col-md-6 col-12">
+
+                                 <div class="">
+                                    <label for="name of visitor">Name of Visitor</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <span data-tooltip="Pick from existance" (click)='gotTo()'
+                                       style="margin-left: 10px;">
+                                       <img src="../assets/images/Group 2616.png" style="height: 50px;">
+                                    </span>
+                                    <input type="text" class="form-control visi_form" appAlphabetOnly maxlength="40"
+                                       minlength="2" formControlName="visitorName">
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.visitorName">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('visitorName')?.hasError(validation.type) && (addAppointmentForm.get('visitorName')?.dirty || addAppointmentForm.get('visitorName')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+                                 <div class="pt-2">
+                                    <label for="name of visitor">Company Name</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <input type="text" class="form-control visi_form" appAlphabetOnly maxlength="70"
+                                       minlength="2" formControlName="companyName">
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.companyName">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('companyName')?.hasError(validation.type) && (addAppointmentForm.get('companyName')?.dirty || addAppointmentForm.get('companyName')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+                                 <div class="pt-2">
+                                    <label for="name of visitor">Designation</label>
+                                    <input type="text" class="form-control visi_form" maxlength="40"
+                                       formControlName="designation">
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.designation">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('designation')?.hasError(validation.type) && (addAppointmentForm.get('designation')?.dirty || addAppointmentForm.get('designation')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+                                 <!-- IT Asset / Security Level -->
+
+                                 <div class="pt-2">
+                                    <label for="name of visitor">Address</label>
+                                    <input type="text" class="form-control visi_form" maxlength="70"
+                                       formControlName="address">
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.address">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('address')?.hasError(validation.type) && (addAppointmentForm.get('address')?.dirty || addAppointmentForm.get('address')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+                                 <div class="pt-2">
+                                    <label _ngcontent-man-c63="" for="name of visitor">Gender</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon"><br>
+                                    <input type="radio" name="gender" value="M" formControlName="gender"> <label
+                                       style="font-size: 18px;color: gray;margin-left: 10px">Male</label>
+                                    <input type="radio" style="margin-left: 10px;" name="gender" value="F"
+                                       formControlName="gender"> <label
+                                       style="font-size: 18px;color: gray;margin-left: 10px;">Female</label>
+                                    <!-- <input type="radio" style="margin-left: 10px;" name="gender" value="O" formControlName="gender">  <label style="font-size: 18px;color: gray;margin-left: 10px;">Other</label> -->
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.gender">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('gender')?.hasError(validation.type) && (addAppointmentForm.get('gender')?.dirty || addAppointmentForm.get('gender')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+
+
+                              </div>
+                              <div class="col-lg-5 col-md-6 col-12 pt-3">
+
+
+
+                                 <div class="">
+                                    <label for="name of visitor">Mobile Number</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <input type="text" class="form-control visi_form" numbersOnly minlength="10"
+                                       maxlength="10" formControlName="mobileNumber">
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.mobileNumber">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('mobileNumber')?.hasError(validation.type) && (addAppointmentForm.get('mobileNumber')?.dirty || addAppointmentForm.get('mobileNumber')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+                                 <div class="pt-2">
+                                    <label for="name of visitor">Email </label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <input type="text" class="form-control visi_form" formControlName="visitorEmail">
+                                    <div class="validation-errors">
+                                       <ng-container *ngFor="let validation of validation_messages.visitorEmail">
+                                          <div class="error-message"
+                                             *ngIf="addAppointmentForm.get('visitorEmail')?.hasError(validation.type) && (addAppointmentForm.get('visitorEmail')?.dirty || addAppointmentForm.get('visitorEmail')?.touched)">
+                                             {{ validation.message }}
+                                          </div>
+                                       </ng-container>
+                                    </div>
+                                 </div>
+                                 <div class="pt-2">
+                                    <label for=" visitor-company"> Visitor Category</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <select class="form-control visi_form" formControlName="visiCatID"
+                                       (change)="selectVisiCatId($event)">
+                                       <option value="" selected>Select</option>
+
+                                       <option *ngFor="let item of visiCatList" value="{{item.catid}}">{{item.catName}}
+                                       </option>
+                                    </select>
+
+                                 </div>
+
+                                 <!-- <div class="pt-2">
+                                    <label for="name of visitor">Vehicle Number</label>
+                                    <input type="text" class="form-control visi_form" formControlName="vehicleNumber">
+                                    <div class="validation-errors">
+                                       <div *ngIf="vehicleNumber.invalid && vehicleNumber.touched">
+                                          <small *ngIf="vehicleNumber.errors.required">Vehicle number is
+                                             required.</small>
+                                          <small *ngIf="vehicleNumber.errors.pattern">Invalid vehicle number
+                                             format.</small>
+                                       </div>
+
+                                    </div>
+                                 </div> -->
+                                 <!-- <div class="pt-2"  *ngIf="visiCat==='No'">
+                                  <label for=" visitor-company"> Approval Authority</label><img src="../assets/images/asterisk.png" class="req_icon">
+                                  <select class="form-control visi_form" formControlName="autherityPerson" >
+                                     <option value="" selected>Select</option>
+                                  
+                                     <option *ngFor="let item of autherityList" value="{{item.empsrno}}">{{item.emp_Name}}</option>
+                                  </select>
+                                  
+                               </div>  -->
+                              </div>
+                              <div class="col-lg-1 col-md-0 col-12"></div>
+
+
+
+                           </div>
+
+                           <div class="row pb-3 pt-5">
+
+                              <div class="col-lg-12 col-12 ">
+                                 <div class="col-md-12 col-12 " style="text-align: center;">
+                                    <button class="btn btn_save1" id="btn" *ngIf="editedCovisi==0"
+                                       (click)="addCovisitor()">Add Covisitor</button>
+                                    <button class="btn btn_save1" id="btn" *ngIf="editedCovisi!=0"
+                                       (click)="addCovisiApi()">Add Covisitor</button>
+                                    &nbsp;
+
+                                    <button class="btn btn_save margintop10" id="btn" *ngIf="filterlist.length==0"
+                                       (click)="nextAdd()">Next</button>
+                                    <button class="btn btn_save margintop10" id="btn" *ngIf="filterlist.length!=0"
+                                       (click)="nextUpdate()">Next</button>
+                                 </div>
+                              </div>
+
+
+
+
+                           </div>
+                        </div>
+
+                        <div class="tab-pane fade show active" *ngIf="covisitor && !bulkUpload ">
+                           <div class="row">
+                              <div class="col-lg-11 col-md-6 col-12 text-center">
+                                 <h5 class="visitor_head pt-5 pb-4  text-center">CoVisitor Details</h5>
+                              </div>
+                              <div class="col-lg-1 col-md-6 col-12">
+                                 <button type="button" class="close" (click)="back()"><img
+                                       src="../assets/images/Group 20.png" class="close_icon"></button>
+                              </div>
+                           </div>
+
+                           <div class="row">
+                              <div class="col-lg-1 col-md-0 col-12"></div>
+                              <div class="col-lg-5 col-md-6 col-12">
+
+                                 <!-- <div class="">
+                                     <label for="name of visitor">Name of Visitor</label><img src="../assets/images/asterisk.png" class="req_icon">
+                                     <input type="text" class="form-control visi_form"  appAlphabetOnly maxlength="40" minlength="2" id="txtval">
+                                    
+                                  </div> -->
+
+                              </div>
+                              <div class="col-lg-5 col-md-6 col-12">
+                                 <!-- <div class="">
+                                     <label for="name of visitor">Mobile Number</label><img src="../assets/images/asterisk.png" class="req_icon">
+                                     <input type="text" class="form-control visi_form" numbersOnly  minlength="10" maxlength="10"  id="txtval2" (change)="selectMobile($event)">
+                                   
+                                  </div> -->
+
+
+                              </div>
+                              <div class="col-lg-1 col-md-0 col-12"></div>
+                           </div>
+
+                           <!-- <div class="row">
+                               <div class="col-lg-1 col-md-6 col-12"></div> 
+                               <div class="col-lg-5 col-md-6 col-12">
+                                  <label _ngcontent-man-c63="" for="gender">Gender</label><img src="../assets/images/asterisk.png" class="req_icon"><br>
+                                  <input type="radio" name="gender"  value="M" id="gender" (click)="getMaleID($event)"> <label style="font-size: 18px;color: gray;margin-left: 10px">Male</label>
+                                  <input type="radio" style="margin-left: 10px;" name="gender" id="fgender" value="F" (click)="getFemaleID($event)">  <label style="font-size: 18px;color: gray;margin-left: 10px;">Female</label>
+                               </div>
+                            </div> -->
+                           <div class="row pt-2">
+                              <div class="col-lg-1 col-md-6 col-12"></div>
+                              <div class="col-lg-10 col-md-6 col-12 appointment_row_new a">
+                              </div>
+                              <div class="col-lg-1 col-md-6 col-12"></div>
+                              <div class="col-lg-1 col-md-6 col-12"></div>
+                              <div class="col-lg-10 col-md-6 col-12 appointment_row1">
+                                 <table class="table table-borderless table-responsive apoointment_table">
+                                    <thead>
+                                       <tr>
+                                          <th style="min-width: unset;">Sr.No</th>
+                                          <th>Visitor Name</th>
+
+                                          <th>Visitor Contact</th>
+                                          <th>Edit</th>
+                                          <th>Delete</th>
+                                       </tr>
+                                    </thead>
+                                    <tbody>
+                                       <tr class="apoointment_tablerow" *ngFor="let item of covisitors;let i=index">
+                                          <td>{{i+1}}</td>
+                                          <td>{{item.covisiName}}</td>
+                                          <td>{{item.covisiNumber}}</td>
+                                          <!-- <td>
+                                              <a class="edit" title="Edit"  (click)="editArr(i)"><i class="material-icons" style="cursor: pointer;">&#xE254;</i></a> 
+                                             
+                                          </td>
+                                          <td>
+                                        
+                                           <a class="delete" title="Delete"  (click)="deleteArr(i)"><i class="material-icons" style="cursor: pointer;">&#xE872;</i></a>
+                                       </td> -->
+
+
+                                          <td>
+                                             <img src="assets/img/fi-sr-pencil.png" height="16px" class="check_icon"
+                                                (click)="editArr(i)">
+                                          </td>
+                                          <td>
+
+                                             <img src="../assets/img/delete.png" class="check_icon" height="16px"
+                                                (click)="deleteArr(i)">
+
+                                          </td>
+                                       </tr>
+
+                                    </tbody>
+                                 </table>
+                              </div>
+                              <div class="col-lg-1 col-md-0 col-12"></div>
+
+                           </div>
+
+                           <div class="row pb-3 pt-2">
+                              <div class="col-lg-6 col-md-6 col-12 text-right">
+
+                                 <button class="btn btn_next1" id="btn" (click)="addCovisi()" *ngIf="showEdit">Save
+                                    Covisitor</button>
+                                 <button class="btn btn_next1" id="btn" (click)="updateCovisi()"
+                                    *ngIf=" showUpdate">Update Covisitor</button>
+
+                              </div>
+
+                              <div class="col-lg-6 col-md-6 col-12 text-left">
+                                 <button class="btn btn_next" id="btn" (click)="nextAdd1()">Next</button>
+
+                              </div>
+                           </div>
+                        </div>
+
+                        <div class="tab-pane fade show active" *ngIf="appoinment && !bulkUpload">
+                           <div class="row">
+                              <div class="col-11">
+                                 <h5 _ngcontent-tcq-c57="" class="visitor_head pt-5 pb-4 text-center ml-5">Appointment
+                                    Details</h5>
+                              </div>
+                              <div class="col-1">
+                                 <button type="button" (click)='goToDetail()' class="close"><img
+                                       src="../assets/images/Back.png" class="close_icon"></button>
+                              </div>
+
+                           </div>
+                           <div class="row">
+                              <div class="col-lg-2"></div>
+
+                              <div class="col-lg-4 col-md-6 col-12">
+                                 <div class="">
+                                    <label for="id number">Start Date</label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <input type="date" class="form-control visi_form" [min]="todayDt"
+                                       formControlName="fromDt" (change)="selectFromDate($event)">
+                                 </div>
+                                 <div class="pt-2">
+                                    <label for="id number">End Date</label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <input type="date" class="form-control visi_form" [min]="fromDate"
+                                       formControlName="toDt" (change)="selectToDate($event)">
+                                 </div>
+
+                                 <div class="pt-2" *ngIf="showTime">
+                                    <label for="id number">From Time</label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <input type="time" class="form-control visi_form" formControlName="fromTime"
+                                       (change)="selecfromTime($event)">
+                                 </div>
+                                 <div class="pt-2" *ngIf="showTime">
+                                    <label for="id number">To Time</label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <input type="time" class="form-control visi_form" formControlName="ToTime"
+                                       (change)="selecTtOTime($event)">
+                                 </div>
+                                 <div class="pt-2" *ngIf="showTime">
+                                    <label for="Area">Conference</label>
+                                    <select class="form-control visi_form" formControlName="conferenceId">
+                                       <option value="" selected>--Select Conference--</option>
+                                       <option *ngFor="let item of confereneList" value="{{item.conferenceID}}">
+                                          {{item.conferenceName}}</option>
+                                    </select>
+                                 </div>
+                                 <!-- <div class="pt-2">
+                                    <label for="canteen">Canteen Food Allowed</label>
+                                    <input type="checkbox" style="margin-left:10px; width: 22px;height: 22px;"
+                                       formControlName="canteenFood" (click)="checkClick($event)">
+                                 </div> -->
+                              </div>
+
+                              <div class="col-lg-4 col-md-6 col-12">
+                                 <!-- <div class="" *ngIf="roleName=='Admin'  ">
+                                    <label for=" visitor-company">Host Name</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                 
+
+                                    <select class="form-control visi_form" formControlName="empId"
+                                       (change)="onEmployeeChange1($event)">
+                                       <option value="" selected>--Select Host--</option>
+                                       <option *ngFor="let item of employeeMasterList" value="{{item.empsrno}}">
+                                          {{item.emp_Name}}</option>
+                                    </select>
+
+
+
+                                 </div> -->
+
+                                 <!-- <div class="" *ngIf="roleName=='User' || roleName=='BranchAdmin' ">
+                                    <label for=" visitor-company">Host Name </label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <input type="text" class="form-control visi_form" formControlName="empId" readonly>
+                                 </div> -->
+
+                                 <!-- <div class="" *ngIf="roleName=='Security' ">
+                                    <label for=" visitor-company">Host Name</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                   
+
+                                    <select class="form-control visi_form" formControlName="empId"
+                                       (change)="onEmployeeChange1($event)">
+                                       <option value="" selected>--Select Host--</option>
+                                       <option *ngFor="let item of employeeMasterList" value="{{item.empsrno}}">
+                                          {{item.emp_Name}}</option>
+                                    </select>
+
+
+
+                                 </div> -->
+                                 <!-- <div class="pt-2" *ngIf="roleName=='Admin'">
+                                    <label for=" visitor-company"> Branch to Visit</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <select class="form-control visi_form" formControlName="branch"
+                                       (change)="selectBranch($event)">
+                                       <option value="0">--Select Branch--</option>
+                                       <option *ngFor="let data of branchList" value="{{data.branchID}}">
+                                          {{data.branchName}}</option>
+                                    </select>
+
+
+                                 </div> -->
+                                 <!-- <div class="pt-2" *ngIf="roleName=='BranchAdmin' || roleName=='User'">
+
+                                    <label for=" visitor-company">Branch to Visit </label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <input type="text" class="form-control visi_form" readonly formControlName="branch">
+                                 </div> -->
+
+                                 <!-- <div class="pt-2" *ngIf="roleName!='User'">
+                                    <label>Department to Visit</label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <select class="form-control visi_form" formControlName="department">
+                                       <option value="">--Select Department--</option>
+                                       <option *ngFor="let item of departmentList" value="{{item.deptID}}">
+                                          {{item.deptName}}</option>
+                                    </select>
+                                 </div> -->
+
+                                 <!-- <div class="pt-2" *ngIf=" roleName=='User'">
+
+                                    <label for=" visitor-company">Department to Visit</label><img
+                                       src="../assets/images/asterisk.png" class="req_icon">
+                                    <input type="text" class="form-control visi_form" readonly
+                                       formControlName="department">
+                                 </div> -->
+
+
+
+                                 <div class="pt-2">
+                                    <label for="Area">Purpose</label><img src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <select class="form-control visi_form" formControlName="purpose">
+                                       <option value="" selected>Select</option>
+                                       <option *ngFor="let item of purposeList" value="{{item.srno}}">{{item.purpose}}
+                                       </option>
+                                    </select>
+
+                                 </div>
+                                 <div class="pt-2">
+                                    <label for="Purpose">Asset</label>
+                                    <input type="email" class="form-control visi_form" formControlName="assets">
+                                 </div>
+
+
+                              </div>
+                           </div>
+                           <div class="row pb-3 pt-5">
+                              <div class="col-md-12 col-12 text-center">
+                                 <button class="btn btn_save" type="submit" id="btnSave"
+                                    *ngIf="filterlist.length==0 || status!=1" (click)="Save()">Save</button>
+                                 <button class="btn btn_save" *ngIf="filterlist.length!=0 && status==1"
+                                    (click)="Update()">Update</button>&nbsp;
+                                 <button class="btn btn_save" (click)="Cancel()">Cancel</button>
+
+                              </div>
+                           </div>
+                        </div>
+
+                     </div>
+                  </form>
+                  <div class="tab-content pt-2 col-12" id="myTabContent" *ngIf="showList && !bulkUpload">
+                     <div class="tab-pane fade show active">
+
+                        <div class="col-12 appointment_row_new  a pt-2">
+                           <div class="row">
+                              <div class="col-lg-8 col-md-6 col-12">
+                                 <div class="mb-4 cre_apt">
+                                    <span class="create_apt_title">Search Visitor list</span>
+                                 </div>
+                              </div>
+                              <div class=" col-lg-3 col-md-4 col-12">
+                              </div>
+                              <div class="col-lg-1 col-md-2 col-12" style="margin-top: -17px;">
+                                 <button type="button" class="close" (click)="back()"><img
+                                       src="../assets/images/Back.png" class="close_icon"></button>
+                              </div>
+
+                           </div>
+                           <div class="row">
+                              <div class="col-lg-8 col-md-6 col-12"> </div>
+                              <div class=" col-lg-4 col-md-6 col-12">
+                                 <div class="form-group has-search">
+                                    <span class="fa fa-search fa-2x form-control-feedback">
+                                    </span>
+                                    <input type="text" class="form-control searchbox" [(ngModel)]="searchTerm">
+                                 </div>
+
+                              </div>
+
+                           </div>
+                        </div>
+
+
+
+
+                        <div class="col-12 appointment_row1 pt-3">
+                           <table class="table table-borderless table-responsive apoointment_table">
+                              <thead>
+                                 <tr>
+                                    <th style="min-width: unset;">Sr.No</th>
+                                    <th>Visitor Name</th>
+                                    <th>Visitor Company</th>
+                                    <!-- <th>Host Name</th> -->
+                                    <th>Visitor Contact</th>
+                                    <th>Visited Date</th>
+                                    <th>Select</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr class="apoointment_tablerow"
+                                    *ngFor="let data of appoinmentList | filter:searchTerm | paginate: {itemsPerPage: 5, currentPage: page, totalItems: totalRecords } ; let i=index">
+
+                                    <td> {{(page-1) * 5 + i + 1}}</td>
+                                    <td>{{data.visiName}}</td>
+                                    <td>{{data.visiCompany}}</td>
+                                    <!-- <td>{{data.hostName}}</td> -->
+                                    <td>{{data.visiMobileNo}}</td>
+
+                                    <td>
+                                       {{data.appDatefrom | date:'dd-MM-yyyy'}}
+
+                                    </td>
+                                    <td>
+                                       <div>
+                                          <img src="../assets/images/Group 2616.png" class="check_icon"
+                                             (click)="editVisitor(data.appID,data.covisiid)">
+
+                                       </div>
+                                    </td>
+                                 </tr>
+
+                              </tbody>
+                           </table>
+                           <pagination-controls (pageChange)="pageChanged($event)"
+                              (pageBoundsCorrection)="pageChanged($event)" maxSize="9" directionLinks="true"
+                              autoHide="true" responsive="true" previousLabel="Previous" nextLabel="Next"
+                              screenReaderPaginationLabel="Pagination" screenReaderPageLabel="page"
+                              screenReaderCurrentLabel="You're on page">
+                           </pagination-controls>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="tab-content pt-2 col-12" id="myTabContent" *ngIf="bulkUpload">
+                     <div class="tab-pane fade show active">
+
+
+                        <div class="col-lg-12">
+                           <div style="text-align: right;">
+                              <a target="_blank" download="AppoinmentBulkUpload.xlsx"
+                                 href="assets/file/AppoinmentBulkUpload.xlsx">
+                                 <img src="../assets/images/Group 3276.png" alt="download" style="cursor: pointer;">
+                              </a>
+                           </div>
+
+                        </div>
+
+                        <div class="row">
+                           <div class="col-lg-12">
+                              <h5 style="color: #018dff; text-align: center; font-weight: 700;margin-top: 10px;">
+                                 Appoinment Bulk Upload </h5>
+                           </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                           <div style="border: 2px solid #ebebeb;
+                         text-align: center;
+                         padding: 80px 0;
+                         margin-bottom: 20px;
+                         border-radius: 20px;margin-top: 10px;">
+                              <img src="../assets/images/Icon awesome-upload.png" alt="upload">
+                              <p *ngIf="filnm==null">File Name</p>
+                              <p *ngIf="filnm!=null">{{filnm}}</p>
+
+                              <div class="row text-center">
+                                 <div class="col-lg-4 "></div>
+                                 <div class="col-lg-4 ">
+
+                                    <button class="btn  btn-file">Choose File
+                                       <input type="file" (change)=incomingfile($event)>
+
+                                    </button>
+
+                                 </div>
+                                 <div class="col-lg-4"></div>
+                              </div>
+                           </div>
+                        </div>
+
+                        <div class="col-lg-12" style="text-align: center;">
+                           <div class="row pb-3 pt-5">
+                              <div class="col-md-12 col-12 text-center">
+                                 <button class="btn btn_blue" type="submit" id="btnexcel"
+                                    (click)="uploadVisitor()">Save</button>
+
+                                 <button class="btn btn_blue margintop10" (click)="Cancel()"
+                                    style="margin-left: 15px;">Cancel</button>
+
+                              </div>
+                           </div>
+                        </div>
+
+
+
+
+
+
+                     </div>
+                  </div>
+
+               </div>
+
+
+
+
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+
+
+
+
+<!-- new design -->
+<div class="container-fluid mt-2 bg-white" style="width: 85%;">
+
+   <div class="modal-body">
+      <div *ngIf="!showList " class="row" style="background-color:#fff; padding:20px;">
+         <!-- <div class="col-12 appointment_row_new pt-4  pr-3">
+             <button type="button" class="close" (click)="goBack()"><img src="../assets/images/BackBtn.png" class="close_icon"></button>
+             <div class="row">
+                <div class="col-md-6 col-12">
+                   <div class="mb-2"> <span class="create_apt_title">Branch Master</span> </div>
+                </div>
+             </div> -->
+         <!-- <div class="col-md-6 col-12" style="padding-left: 5px !important;">
+            <img *ngIf="roleName!='Security' && visitorDetail==false" src="assets/images/leftarrow.png" alt=""
+               height="30px" style="margin: 0px;padding: 0px;margin-bottom: 8px;" (click)="back()">
+
+            <h5 *ngIf="roleName!='Security' && !covisitor"
+               style="margin: 0px;padding: 0px;margin-left: 10px;margin-top: 30px !important;color:#fff;display: inline;">
+               Invite Visitor </h5>
+            <h5 *ngIf="roleName!='Security' && covisitor"
+               style="margin: 0px;padding: 0px;margin-left: 10px;margin-top: 30px !important;color:#fff;display: inline;">
+               Co- visitor details </h5>
+            <img *ngIf="roleName=='Security' && visitorDetail==false" src="assets/images/leftarrow.png" alt=""
+               height="30px" style="margin: 0px;padding: 0px;margin-bottom: 8px;" (click)="back1()">
+            <h5 *ngIf="roleName=='Security'"
+               style="margin: 0px;padding: 0px;margin-left: 4px;margin-top: 30px !important;color:#fff;display: inline;">
+               Walk-In Visitor </h5>
+         </div> -->
+         <div class="col-md-6 col-12 mt-1">
+            <strong *ngIf="userService.selectedData[0].companyName"
+               style="text-decoration: underline; text-decoration-color: green;">Welcome to
+               {{userService.selectedData[0].companyName}}!</strong>
+            <h5 *ngIf="userService.selectedData[0].emp_Name" style="color: #0035c8; font-weight: 600;">Register Your
+               Visit With {{userService.selectedData[0].emp_Name}}</h5>
+         </div>
+         <div class="col-md-6 col-12 mt-1" style="text-align: end;">
+            <img src="assets/img/_2782890149008.png" alt="" width="50">
+            <!-- <button class="btn btn_addnew" (click)
+                ="addNew()"> <img src="assets/images/plus.png" style="cursor: pointer;height: 20px;" ><span style="color:  #8F9BBA;
+          ;">Add New</span></button> -->
+         </div>
+         <!-- </div> -->
+      </div>
+
+      <!-- <div class="row" style="background-color: #fff;"> -->
+      <div class="row px-3" [ngStyle]="{'background-color': showList ? 'transparent' : '#fff'}">
+         <!-- <div class="col-lg-12 col-md-12  col-12" style="background-color: white;"> -->
+
+
+         <!-- </div> -->
+
+
+         <div class="col-lg-12 col-md-8  col-12">
+            <!-- Consent & protocols page (shown first, form appears after acceptance) -->
+            <div *ngIf="!consentAccepted" class="px-2 pb-3">
+                           <h4 style="font-weight: 500; text-decoration: underline;">
+                              Non-Disclosure Agreement
+                           </h4>
+                           <h6>Welcome to <strong> {{userService.selectedData[0].branchName}}!</strong></h6>
+                           <p>By registering and using this application as a guest user, you agree to the follwing
+                              terms: </p>
+
+                           <h6>1. Data Collection and Privacy</h6>
+                           <ul>
+                              <li>During my visit to the company premises, I may see or learn information related to
+                                 products, machinery,
+                                 drawings, manufacturing processes, testing, or business operations.
+                              </li>
+                              <li>I agree to keep all such information strictly confidential and not to disclose or
+                                 share it with anyone outside the company.
+                                 RESTRICTIONS</li>
+                              <li>I will not take photographs, videos, or recordings inside the premises.</li>
+                              <li>I will not collect samples, documents, or data without written permission.</li>
+                              <li>I will follow all safety and security rules during my visit.</li>
+                           </ul>
+
+                           <h6>2.RIGHTS & CONFIDENTIALITY OBLIGATION</h6>
+                           <ul>
+                              <!-- <li>You must follow all security rules and safety policies of the organization.</li>
+                              <li>A valid government-issued ID must be carried and shown upon request.</li>
+                              <li>Providing false information may result in denial of entry or legal action.</li> -->
+                              <li>I understand that this visit does not give me any rights or ownership over the
+                                 company’s information, products, or designs and I understand that my confidentiality
+                                 obligation continues even after the visit ends.
+                              </li>
+                           </ul>
+                           <h6>3.VISITORS PROTOCOLS</h6>
+                           <ul>
+                              <li>Carry a valid Aadhaar Card and Company ID Card.</li>
+                              <li>Should be in proper Dress and Shoes.</li>
+                              <li>Camera Mobile Phones, Laptops and all types of IT Storage Devices are prohibited.</li>
+                              <li>Photography or videography is not allowed within plant premises.</li>
+                              <li>Contraband items are strictly prohibited.</li>
+                              <li>Visitor duration is limited to a maximum of 4 hours.</li>
+                              <li>Visitors are not allowed to visit other than authorised.</li>
+                              <li>Visitors are not permitted to engage in physical or operational activities.</li>
+                              <li>Always wear the Visitor Tag visibly.</li>
+                              <li>All Security and Safety protocols must be adhered.</li>
+                              <li>For Car Users, maximum permissible Speed Limit is 10 Km/h.</li>
+                              <li>Visitors need to return the Visitor Pass at the Main Gate upon exit.</li>
+                           </ul>
+                           <h6>ACKNOWLEDGMENT</h6>
+                           <p>I have read and understood this Non-Disclosure Agreement and Visitors Protocols agree to
+                              follow it.</p><br>
+
+                           <div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="checked" id="checkDefault"
+                                 (change)="onCheckboxChange($event)" name="termsAccepted">
+                              <label class="form-check-label" for="checkDefault">
+                                 I agree to the Terms & Conditions.
+                              </label>
+                           </div>
+               <div class="mt-4">
+                  <button type="button" class="btn btn_save" style="font-weight: 400; width: 250px;"
+                     [disabled]="!isChecked" (click)="acceptConsent()">Accept &amp; Continue</button>
+               </div>
+            </div>
+
+            <form [formGroup]="addAppointmentForm" [hidden]="!consentAccepted">
+               <div class="tab-content" id="myTabContent">
+
+                  <!-- visitor details information start -->
+                  <div class="tab-pane fade show active" *ngIf="visitorDetail && !bulkUpload">
+
+
+                     <div class="row">
+                        <!-- <div class="row" [ngStyle]="{'background-color': showList ? 'transparent' : '#fff'}"> -->
+                        <!-- <div class="col-lg-1 col-md-0 col-12"></div> -->
+                        <div class="col-lg-6 col-md-6 col-12 mt-3">
+
+                           <div class="">
+                              <!-- <button (click)="callModal()"> callModal</button> -->
+                              <label for="name of visitor">Visitor Name</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <!-- <span data-tooltip="Existing Visitor Picker" (click)='gotTo()' style="margin-left: 10px;">
+                         <img src="../assets/img/pickfrom.png" style="height: 20px;margin: 0px;" >
+                         </span> -->
+                              <input #branch type="text" class="form-control visi_form" appAlphabetOnly maxlength="40"
+                                 minlength="2" formControlName="visitorName" (input)="removeNonAlphabets($event)">
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.visitorName">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('visitorName')?.hasError(validation.type) && (addAppointmentForm.get('visitorName')?.dirty || addAppointmentForm.get('visitorName')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+
+
+                           <div class="pt-2">
+                              <label for="name of visitor">Contact No.</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <input type="text" class="form-control visi_form" numbersOnly minlength="10"
+                                 maxlength="10" formControlName="mobileNumber" (input)="CheckBlackListUser($event)"
+                                 (keypress)="preventNonNumeric($event)">
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.mobileNumber">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('mobileNumber')?.hasError(validation.type) && (addAppointmentForm.get('mobileNumber')?.dirty || addAppointmentForm.get('mobileNumber')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+                           <div class="pt-2">
+                              <label for="name of visitor">Company Name</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <input type="text" class="form-control visi_form" appAlphabetOnly maxlength="35"
+                                 minlength="2" formControlName="companyName">
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.companyName">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('companyName')?.hasError(validation.type) && (addAppointmentForm.get('companyName')?.dirty || addAppointmentForm.get('companyName')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+
+                           <div class="pt-2">
+                              <label for="name of visitor">Email </label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <input type="text" class="form-control visi_form" formControlName="visitorEmail">
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.visitorEmail">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('visitorEmail')?.hasError(validation.type) && (addAppointmentForm.get('visitorEmail')?.dirty || addAppointmentForm.get('visitorEmail')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+
+
+                           <div class="pt-2">
+                              <label _ngcontent-man-c63="" for="name of visitor">Gender</label><img
+                                 src="../assets/images/asterisk.png" class="req_icon"><br>
+                              <input type="radio" name="gender" value="M" formControlName="gender"> <label
+                                 style="font-size: 12px;color: gray;margin-left: 10px">Male</label>
+                              <input type="radio" style="margin-left: 10px;" name="gender" value="F"
+                                 formControlName="gender"> <label
+                                 style="font-size: 12px;color: gray;margin-left: 10px;">Female</label>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.gender">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('gender')?.hasError(validation.type) && (addAppointmentForm.get('gender')?.dirty || addAppointmentForm.get('gender')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+
+
+
+                           <!-- <div class="pt-2">
+                              <label for="name of visitor">Address</label>
+                              <input type="text" class="form-control visi_form" maxlength="70"
+                                 formControlName="address">
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.address">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('address')?.hasError(validation.type) && (addAppointmentForm.get('address')?.dirty || addAppointmentForm.get('address')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div> -->
+                           <!-- commnted on 3-12-26 -->
+                           <!-- <div class="pt-2">
+                              <label for="name of visitor">Designation</label>
+                              <input type="text" class="form-control visi_form" maxlength="40"
+                                 formControlName="designation">
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.designation">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('designation')?.hasError(validation.type) && (addAppointmentForm.get('designation')?.dirty || addAppointmentForm.get('designation')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div> -->
+                           <!-- IT Asset / Security Level -->
+                           <div class="pt-3">
+                              <div class="form-check">
+                                 <input class="form-check-input" type="checkbox" id="chkITAsset"
+                                    formControlName="IsITAssetApprovalRequired">
+                                 <label class="form-check-label" for="chkITAsset">Laptop / IT Gadgets Permission
+                                    Required?</label>
+                              </div>
+                           </div>
+
+                           <div class="pt-2" *ngIf="addAppointmentForm.get('IsITAssetApprovalRequired')?.value"
+                              formArrayName="ITAssetList">
+                              <label>Please provide the details of the Laptop / IT Gadgets<small
+                                    class="text-secondary">(max
+                                    {{MAX_IT_ASSETS}})</small></label>
+
+                              <div class="row mb-2" *ngFor="let row of itAssetList.controls; let i = index"
+                                 [formGroupName]="i">
+                                 <div class="col-5 pr-1">
+                                    <label class="form-label mb-1">IT Asset Name</label>
+                                    <input type="text" class="form-control visi_form" maxlength="50"
+                                       placeholder="Laptop,Tabs,etc" formControlName="AssetName">
+                                    <div class="text-danger"
+                                       *ngIf="row.get('AssetName')?.hasError('required') && row.get('AssetName')?.touched">
+                                       Required
+                                    </div>
+                                 </div>
+                                 <div class="col-5 px-1">
+                                    <label class="form-label mb-1">Serial No</label>
+                                    <input type="text" class="form-control visi_form" maxlength="4" inputmode="numeric"
+                                       placeholder="Last 4 digit " formControlName="AssetID"
+                                       (keypress)="preventNonNumeric($event)" (input)="onAssetIdInput($event, i)">
+                                    <div class="text-danger"
+                                       *ngIf="row.get('AssetID')?.hasError('pattern') && row.get('AssetID')?.touched">
+                                       Max 4 digits
+                                    </div>
+                                 </div>
+                                 <div class="col-2 pl-1 d-flex align-items-center">
+                                    <img src="../assets/img/delete.png" height="16px" style="cursor:pointer"
+                                       *ngIf="itAssetList.length > 1" (click)="removeITAsset(i)" title="Remove">
+                                 </div>
+                              </div>
+
+                              <button type="button" class="btn btn_addnew"
+                                 style="padding: 4px 14px;border-radius: 10px;"
+                                 *ngIf="itAssetList.length < MAX_IT_ASSETS" (click)="addITAsset()">
+                                 <img src="assets/images/plus.png" style="height: 16px;">
+                                 <span style="color:#0036c8;">Add IT Asset</span>
+                              </button>
+                           </div>
+
+                           <div class="pt-2">
+                              <div class="form-check">
+                                 <input class="form-check-input" type="checkbox" id="chkMobileHandset"
+                                    formControlName="IsMobileHandsetAllowed">
+                                 <label class="form-check-label" for="chkMobileHandset">Mobile Phone Permission
+                                    Required?</label>
+                              </div>
+                           </div>
+                           <!-- <div class="mt-5"> 
+                   <button class="btn btn_save1" style="font-weight: 400;" id="btn" *ngIf="(editedCovisi==0) &&  roleName!='Security' " (click)="addCovisitor()">Co-Visitor</button> 
+                   <button class="btn btn_save1"   style="font-weight: 400;"  id="btn" *ngIf="editedCovisi>0 && roleName!='Security' "  (click)="addCovisiApi()">View Co- visitors</button> 
+                   <button class="btn btn_save1"   style="font-weight: 400;" id="btn" *ngIf="(editedCovisi==0) &&  (roleName=='Security' &&  unScheduledApproval!='No')" (click)="addCovisitor()">Co-Visitor</button> 
+                   <button class="btn btn_save1"  style="font-weight: 400;"  id="btn" *ngIf="editedCovisi>0 && (roleName=='Security' && unScheduledApproval!='No')" (click)="addCovisiApi()">View Co-visitors</button> 
+                   
+                </div>
+                <div *ngIf="editedCovisi>0" class="pt-2">
+                
+               
+                   <label *ngIf="editedCovisi == 1" style="color: red;">
+                      There is only {{ editedCovisi }} Co- visitor
+                    </label>
+                    <label *ngIf="editedCovisi !== 1" style="color: red;">
+                      There are {{ editedCovisi }} Co- visitors
+                    </label>
+                    
+                </div> -->
+                           <!-- </form> -->
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-12 pt-3">
+
+                      
+                           <!-- ===== CAMERA BLOCK END ===== -->
+
+
+                           <!-- capture image -->
+                           <!-- <div   >
+                               
+                            <div class="text-center pt-4">
+                           
+                             
+                              <img  src="../assets/img/captureimage.png" height="200" width="200" *ngIf="strCam"> 
+                              <img [src]="webcamImage.imageAsDataUrl" height="300" width="300" *ngIf="web_Image"/>
+                            </div>
+                            
+                            <div class=" text-center pt-2" *ngIf="onCamera">
+                              <webcam [height]="300"
+                              #canvas id="canvas" 
+                              [width]="300" 
+                              [trigger]="triggerObservable"
+                              (imageCapture)="handleImage($event)">
+                              </webcam>
+                           </div>
+                           <br/>
+                           <div  class="row text-center" style="margin-top: -8px;">
+                           
+                             <div  class="col-md-12 col-12 text-center">
+                              <button  class="btn btn_save123" *ngIf="strCam" (click)="strCamera()">Start Camera</button>
+                              <button   class="btn  capture" *ngIf="capturePic" (click)="triggerSnapshot();">Capture</button>
+                              <button style="margin-left: 15px;"  class="btn  btn_reset123" (click)="reset();">Reset</button>
+                                </div>
+                           </div>
+                           
+                        </div> -->
+
+                           <!-- capture image -->
+
+
+                           <!-- <div class="">
+                              <label for=" visitor-company">Category</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <select class="form-control visi_form" formControlName="visiCatID"
+                                 (change)="selectVisiCatId($event)">
+                                 <option value="" selected>--Select Category--</option>
+                                 <option *ngFor="let item of visiCatList" value="{{item.catid}}">{{item.catName}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.visiCatID">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('visiCatID')?.hasError(validation.type) && (addAppointmentForm.get('visiCatID')?.dirty || addAppointmentForm.get('visiCatID')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+
+                           </div> -->
+
+
+                           <!--                     
+                      <div class="pt-2">
+                        <label for="name of visitor">Vehicle Number1</label>
+                        <input type="text" class="form-control visi_form"  maxlength="12" minlength="6" formControlName="vehicleNumber">
+                        <div class="validation-errors">
+                           <ng-container *ngFor="let validation of validation_messages.vehicleNumber">
+                              <div class="error-message" *ngIf="addAppointmentForm.get('vehicleNumber')?.hasError(validation.type) && (addAppointmentForm.get('vehicleNumber')?.dirty || addAppointmentForm.get('vehicleNumber')?.touched)">
+                                 {{ validation.message }}
+                              </div>
+                           </ng-container>
+                        </div>
+                     </div> -->
+
+                           <!-- <div class="pt-2">
+                              <label for="name of visitor">Vehicle Number</label>
+                              <input type="text" class="form-control visi_form" formControlName="vehicleNumber">
+                              <div class="validation-errors">
+                          
+                              </div>
+                           </div> -->
+
+                           <!-- <div class="pt-2">
+                              <label for="idProof" class="file-label">
+                                 ID Proof<span class="file-format" style="color: #8b9bba;">(PNG/ JPEG/ PDF)</span>
+                                 <span class="file-size" style="color: #8b9bba;">Max size 2MB</span>
+                                 <img style="margin-left: 20px; cursor: pointer;" src="../assets/img/fi-sr-file.png"
+                                    height="20" (click)="triggerFileInput()">
+                                 <p style="display: inline; font-size: 10px;" *ngIf="filnm==null">File Name</p>
+                                 <p style="display: inline; font-size: 10px;" *ngIf="filnm!=null">{{filnm}}</p>
+                                 <img *ngIf="idProofImage!='' && filterlist.length!=0" src="../assets/img/download.gif"
+                                    class="ms-2 mt-2" style="height: 25px;" (click)="downloadImage()">
+                                 <input type="file" #fileInput formControlName="IDProofImage"
+                                    (change)="incomingfile($event)" accept="image/*" style="display: none;">
+                              </label>
+                              
+                              <select class="form-control visi_form1 " formControlName="idProof"
+                                 (change)="onIDProofChange()">
+                                 <option value="">-- Select --</option>
+                                 <option value="AadhaarCard">Aadhar Card</option>
+                                 <option value="PanCard">Pan Card</option>
+                                 <option value="VoterId">Voting Card</option>
+                                 <option value="DrivingLicence">Driving Licence</option>
+                              </select>
+                           </div>
+
+                           <div class="pt-2">
+                              <label for="Purpose">ID Proof No.</label>
+                              <input type="text" class="form-control visi_form" formControlName="IDProofNumber"
+                                 maxlength="12" (keypress)="restrictAadhaarInput($event)"
+                                 (input)="validateAadhaarInput()">
+                              <div
+                                 *ngIf="addAppointmentForm.controls['IDProofNumber'].invalid && addAppointmentForm.controls['IDProofNumber'].touched"
+                                 class="text-danger">
+                                 {{ validationMessage }}
+                              </div>
+                           </div> -->
+
+                           <div class="pt-2">
+                              <label for=" visitor-company">Visitor Category</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <select class="form-control visi_form" formControlName="visiCatID"
+                                 (change)="selectVisiCatId($event)">
+                                 <option value="" selected>--Select Category--</option>
+                                 <option *ngFor="let item of visiCatList" value="{{item.catid}}">{{item.catName}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.visiCatID">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('visiCatID')?.hasError(validation.type) && (addAppointmentForm.get('visiCatID')?.dirty || addAppointmentForm.get('visiCatID')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+                           <div class="pt-2">
+                              <label for="Area">Purpose of Visit</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <select class="form-control visi_form" formControlName="purpose">
+                                 <option value="" selected>--Select Purpose--</option>
+                                 <option *ngFor="let item of purposeList" value="{{item.srno}}">{{item.purpose}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.purpose">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('purpose')?.hasError(validation.type) && (addAppointmentForm.get('purpose')?.dirty || addAppointmentForm.get('purpose')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div>
+                           <!-- upload document new design---------------------------------------------------------------- -->
+                           <div class="">
+                              <!-- <label for="Purpose">ID Proof</label> -->
+                              <label for="idProof" class="file-label pt-2">
+                                 ID Proof Type
+                                 <input type="file" #fileInput formControlName="IDProofImage"
+                                    (change)="incomingfile($event)" accept="image/*" style="display: none;">
+                              </label><img src="../assets/images/asterisk.png" class="req_icon">
+                              <select class="form-control visi_form1 visi_form" formControlName="idProof"
+                                 (change)="onIDProofChange()">
+                                 <option value="" selected>-- Select --</option>
+                                 <option value="AadhaarCard">Aadhar Card(For Indians)</option>
+                                 <!-- <option value="PanCard">Pan Card</option> -->
+                                 <!-- <option value="VoterId">Voting Card</option> -->
+                                 <!-- <option value="DrivingLicence">Driving Licence</option> -->
+                                 <option value="Passport">Passport(For Foreigner's)</option>
+                                 <!-- <option value="CompanyID">Company ID</option> -->
+
+                              </select>
+
+                           </div>
+
+                           <div *ngIf="idProofName" class="pt-2">
+                              <label for="Purpose">{{idProofName}} No.</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <input type="text" class="form-control visi_form" formControlName="IDProofNumber"
+                                 maxlength="12" (keypress)="restrictAadhaarInput($event)"
+                                 (input)="validateAadhaarInput()">
+
+                              <div
+                                 *ngIf="addAppointmentForm.controls['IDProofNumber'].invalid && addAppointmentForm.controls['IDProofNumber'].touched"
+                                 class="text-danger">
+                                 {{ validationMessage }}
+                              </div>
+                           </div>
+
+                           <div *ngIf="isIdProof || DecryptedValue" class="pt-2">
+                              <label for="Purpose">ID Proof No.</label>
+                              <input type="text" class="form-control visi_form" formControlName="IDProofNumber"
+                                 maxlength="12" (keypress)="restrictAadhaarInput($event)"
+                                 (input)="validateAadhaarInput()">
+
+                              <div
+                                 *ngIf="addAppointmentForm.controls['IDProofNumber'].invalid && addAppointmentForm.controls['IDProofNumber'].touched"
+                                 class="text-danger">
+                                 {{ validationMessage }}
+                              </div>
+                           </div>
+                              <div class="pt-2" *ngIf="roleName!='Security'">
+                                 <label for="id number">Meeting Date</label><img src="../assets/images/asterisk.png"
+                                    class="req_icon">
+                                 <input type="date" class="form-control visi_form" [min]="todayDt"
+                                    formControlName="fromDt" (change)="selectFromDate($event)"
+                                    (keydown)="$event.preventDefault()">
+                              </div>
+                                 <div class="pt-2" *ngIf="showTime && roleName!='Security'">
+                                    <label *ngIf="roleName!='Security'" for="id number">Meeting Time</label><img
+                                       *ngIf="roleName!='Security'" src="../assets/images/asterisk.png"
+                                       class="req_icon">
+                                    <input *ngIf="roleName!='Security'" type="time" class="form-control visi_form"
+                                       formControlName="fromTime" (change)="selecfromTime($event)"
+                                       (keydown)="$event.preventDefault()">
+                                 </div>
+                           <div class="pt-2">
+                              <div class="form-check">
+                                 <input class="form-check-input" type="checkbox" id="chkSecLevel"
+                                    formControlName="IsSecurityLevelRequired">
+                                 <label class="form-check-label" for="chkSecLevel">Visitor Vehicle Entry Permission
+                                    Required?</label>
+                              </div>
+                           </div>
+
+                           <div class="pt-2" *ngIf="addAppointmentForm.get('IsSecurityLevelRequired')?.value">
+                              <label for="">Please provide the Vehicle Registration Number</label>
+                              <!-- <label for="vehicleNo">Vehicle Regn. Number</label> -->
+                              <img src="../assets/images/asterisk.png" class="req_icon">
+                              <input type="text" id="vehicleNo" class="form-control visi_form" maxlength="15"
+                                 placeholder="Vehicle Regn. number" formControlName="vehicleNumber"
+                                 (input)="onVehicleInput($event)">
+                              <div class="text-danger" *ngIf="vehicleNumber?.invalid && vehicleNumber?.touched">
+                                 Only letters and numbers allowed (max 15)
+                              </div>
+                           </div>
+                           <div class="pt-2" *ngIf="addAppointmentForm.get('IsSecurityLevelRequired')?.value">
+                              <label for="vehicleDetail">Vehicle Make and Model</label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+                              <input type="text" id="vehicleDetail" class="form-control visi_form" maxlength="200"
+                                 placeholder="" formControlName="VehicleDetail">
+                              <div class="text-danger"
+                                 *ngIf="VehicleDetail?.hasError('required') && VehicleDetail?.touched">
+                                 Vehicle details are required
+                              </div>
+                           </div>
+                           <!-- commnted on 30-11-26 -->
+                           <!-- <div class="pt-2 p-3 row">
+                              <div class="col-md-12 upload-doc" style="position: relative;" (click)="triggerFileInput()"
+                                 title="Upload document">
+
+                                 <img style="width: 30px;" src="assets/img/cloud-upload.png" alt="">
+                                 <p class="m-0" *ngIf="filnm==null">Upload Document</p>
+                                 <p class="m-0" *ngIf="filnm!=null">{{filnm}}</p>
+                                 <p class="m-0 text-secondary" style="font-size: small;">Only JPG/PNG/PDF/files under
+                                    5MB
+                                    allowed</p>
+
+                                 <div *ngIf="filnm!=null" style="position: absolute; right: 5px; top: 5px;">
+                                    <img style="width: 25px;cursor: pointer;" src="assets/images/Group 2556.png" alt=""
+                                       title="Delete document" (click)="deleteDocument()">
+                                 </div>
+                              </div>
+                              <div *ngIf="(idProofImage!='' && filterlist.length!=0) && filnm!=null"
+                                 class="col-md-3 download-doc">
+                                 <img style="width: 30px; cursor: pointer;" (click)="downloadImage()"
+                                    src="assets/img/cloud-download.png" alt="">
+                                 <p class="m-0">Download</p>
+                                 <input type="file" #fileInput formControlName="IDProofImage"
+                                    (change)="incomingfile($event)" accept="image/*" style="display: none;">
+
+                              </div>
+                           </div> -->
+
+                           <!-- ---------------------------------------------------------------- -->
+
+                           <div class="">
+
+
+                              <!-- <div *ngIf="roleName!='Security'" class="pt-2">
+                                 <label for="id number">Meeting End Date</label><img src="../assets/images/asterisk.png"
+                                    class="req_icon">
+                                 <input type="date" class="form-control visi_form" [min]="fromDate"
+                                    formControlName="toDt" (change)="selectToDate($event)">
+                              </div> -->
+
+                              <div *ngIf="roleName!='Security'" class="col-lg-6 col-md-6 col-12 px-0">
+                                      <div class="pb-2 pt-2">
+                              <label>Visitor Photo</label><img src="../assets/images/asterisk.png" class="req_icon">
+                              <!-- <p>strCam: {{strCam}} | onCamera: {{onCamera}} | web_Image: {{web_Image}}</p> -->
+                              <div class="text-center pt-2">
+                                 <img src="../assets/img/captureimage.png" height="200" width="200"
+                                    *ngIf="strCam && !web_Image">
+
+                                 <webcam *ngIf="onCamera" [height]="240" [width]="320" [trigger]="triggerObservable"
+                                    [videoOptions]="videoOptions" (imageCapture)="handleImage($event)"
+                                    (initError)="handleInitError($event)">
+                                 </webcam>
+                                 <img *ngIf="web_Image && visitorPhoto" [src]="visitorPhoto" height="240" width="320"
+                                    style="border-radius: 8px; border: 1px solid #e5eaee;">
+                              </div>
+                              <!-- <div *ngIf="cameraError" class="text-danger text-center" style="font-size: 12px;">
+                                 {{ cameraError }}
+                                 <span *ngIf="cameraUnavailable"><br>You can continue without a photo.</span>
+                              </div> -->
+
+                              <div *ngIf="onCamera && multipleFacesDetected" class="text-danger text-center"
+                                 style="font-size: 12px;">
+                                 Multiple faces detected. Only one person is allowed in the photo.
+                              </div>
+                              <div *ngIf="onCamera && noFaceDetected && !multipleFacesDetected"
+                                 class="text-center" style="font-size: 12px; color: #8b9bba;">
+                                 Please align your face within the frame.
+                              </div>
+
+                              <div class="text-center pt-2">
+                                 <button type="button" class="btn btn_save123" *ngIf="strCam && !web_Image"
+                                    (click)="strCamera()">Start Camera</button>
+                                 <button type="button" class="btn btn_save123" *ngIf="onCamera"
+                                    [disabled]="multipleFacesDetected" (click)="triggerSnapshot()">Capture</button>
+                                 <button type="button" class="btn btn_reset123" style="margin-left: 10px;"
+                                    *ngIf="web_Image" (click)="reset()">Retake</button>
+                                 <button type="button" class="btn btn_reset123" style="margin-left: 10px;"
+                                    *ngIf="onCamera" (click)="stopCamera()">Cancel</button>
+                              </div>
+                           </div>
+                              </div>
+
+                              <!-- <div class="pt-2" *ngIf="showTime">
+                                 <label *ngIf="roleName!='Security'" for="id number">To Time</label>
+                                 <label *ngIf="roleName=='Security'" for="id number">Expected meeting end </label>
+                                 <img src="../assets/images/asterisk.png" class="req_icon">
+                                 <input type="time" class="form-control visi_form" formControlName="ToTime"
+                                    (change)="selecTtOTime($event)">
+                              </div> -->
+                              <!-- <div class="pt-2" *ngIf="showTime && roleName != 'Security'">
+                                 <label for="Area">Conference</label>
+                                 <select class="form-control visi_form" formControlName="conferenceId">
+                                    <option value="" selected>--Select Conference--</option>
+                                    <option *ngFor="let item of confereneList" value="{{item.conferenceID}}">
+                                       {{item.conferenceName}}</option>
+                                 </select>
+                              </div> -->
+
+                              <!-- <div class="text-left mt-5">
+       <button class="btn btn_save" type="submit" id="btnSave"  [disabled]="isButtonDisabled.invalid"   *ngIf="filterlist.length==0 || status!=1"  (click)="Save()">Submits</button>
+       <button class="btn btn_save" *ngIf="filterlist.length!=0 && status==1"(click)="Update()">Update1sdsd</button>&nbsp;
+       <button class="btn btn_save" (click)="Cancel()">Cancel</button>
+       
+       </div> -->
+                              <!-- <div class="pt-2">
+       <label for="canteen">Canteen Food Allowed</label> 
+       <input type="checkbox" style="margin-left:10px; width: 22px;height: 22px;" formControlName="canteenFood" (click)="checkClick($event)">
+    </div> -->
+                           </div>
+
+
+                           <!-- <div class="pt-2">
+                              <label for="Purpose">Assets</label>
+                              <input type="text" class="form-control visi_form" formControlName="assets">
+                           </div> -->
+
+                           <!-- <div class="pt-2"  *ngIf="visiCat==='No'">
+                      <label for=" visitor-company"> Approval Authority</label><img src="../assets/images/asterisk.png" class="req_icon">
+                      <select class="form-control visi_form" formControlName="autherityPerson" >
+                         <option value="" selected>Select</option>
+                    
+                         <option *ngFor="let item of autherityList" value="{{item.empsrno}}">{{item.emp_Name}}</option>
+                      </select>
+                      
+                   </div>  -->
+
+                           <!-- <div class="pt-2"  *ngIf="DonstShow && createdFromBulk!='Bulk'"> -->
+                           <!-- <div class="pt-2"  > -->
+                           <!-- <label for=" visitor-company"> Approval Authority</label><img src="../assets/images/asterisk.png" class="req_icon">
+                      <select class="form-control visi_form" formControlName="autherityPerson"     (change)="onAuthorityChange($event)" >
+                         <option value="" selected>Select</option>
+                    
+                         <option *ngFor="let item of autherityList" value="{{item.empsrno}}">{{item.emp_Name}}</option>
+                      </select>
+                      
+                   </div>  -->
+                           <!-- <div class="mt-5 text-end" style="text-align: end;padding-top: 73px;"> -->
+
+                           <!-- <button style="text-align: end;background-color:  #0036c8;color: #fff;;border: 1px solid #0035c8;font-weight: 400;" class="btn btn_save margintop10" id="btn" *ngIf="filterlist.length==0" (click)="nextAdd()">Next</button>
+                      <button style="text-align: end;background-color:  #0036c8;color: #fff;border: 1px solid #0035c8;font-weight: 400;" class="btn btn_save margintop10" id="btn" *ngIf="filterlist.length!=0" (click)="nextUpdate()">Next</button> -->
+                           <!-- </div> -->
+
+                        </div>
+                        <!-- <div class="col-lg-1 col-md-0 col-12"></div> -->
+
+
+
+
+                     </div>
+
+                     <!-- <div class="row pb-3" style="background-color: #fff;">
+
+                        <div class="col-lg-6 col-md-6 col-12">
+                           <div class="mt-3">
+                              <button class="btn btn_save1" style="font-weight: 400;" id="btn"
+                                 *ngIf="(editedCovisi==0) &&  roleName!='Security' "
+                                 (click)="addCovisitor()">Co-Visitor</button>
+                              <button class="btn btn_save1" style="font-weight: 400;" id="btn"
+                                 *ngIf="editedCovisi>0 && roleName!='Security' " (click)="addCovisiApi()">View Co-
+                                 visitors</button>
+                              <button class="btn btn_save1" style="font-weight: 400;" id="btn"
+                                 *ngIf="(editedCovisi==0) &&  (roleName=='Security' &&  unScheduledApproval!='No')"
+                                 (click)="addCovisitor()">Co-Visitor</button>
+                              <button class="btn btn_save1" style="font-weight: 400;" id="btn"
+                                 *ngIf="editedCovisi>0 && (roleName=='Security' && unScheduledApproval!='No')"
+                                 (click)="addCovisiApi()">View Co-visitors</button>
+
+                           </div>
+                           <div *ngIf="editedCovisi>0" class="pt-2">
+
+
+                              <label *ngIf="editedCovisi == 1" style="color: red;">
+                                 There is only {{ editedCovisi }} Co- visitor
+                              </label>
+                              <label *ngIf="editedCovisi !== 1" style="color: red;">
+                                 There are {{ editedCovisi }} Co- visitors
+                              </label>
+
+                           </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12 ">
+                           <div class="mt-5 pt-2 text-end" style="text-align: end;">
+
+                              <button
+                                 style="text-align: end;background-color:  #0036c8;color: #fff;;border: 1px solid #0035c8;font-weight: 400;"
+                                 class="btn btn_save margintop10" id="btn" *ngIf="filterlist.length==0"
+                                 (click)="nextAdd()">Next</button>
+                              <button
+                                 style="text-align: end;background-color:  #0036c8;color: #fff;border: 1px solid #0035c8;font-weight: 400;"
+                                 class="btn btn_save margintop10" id="btn" *ngIf="filterlist.length!=0"
+                                 (click)="nextUpdate()">Next</button>
+                           </div>
+                        </div>
+                     </div> -->
+
+                  </div>
+
+                  <div class="tab-pane fade show active" *ngIf="covisitor && !bulkUpload "
+                     style="background-color: #fff;">
+                     <!-- <div class="row">
+                   <div class="col-lg-11 col-md-6 col-12 text-center">
+                      <h5 class="visitor_head pt-5 pb-4  text-center">CoVisitor Details</h5>
+                   </div>
+                   <div class="col-lg-1 col-md-6 col-12">
+                      <button type="button" class="close" (click)="back()"><img src="../assets/images/Group 20.png" class="close_icon"></button>
+                   </div>
+                </div> -->
+
+                     <div class="row pt-3">
+                        <!-- <div class="col-lg-1 col-md-0 col-12"></div> -->
+                        <div class="col-lg-6 col-md-6 col-12 ">
+
+                           <div class="">
+                              <label for="name of visitor">CoVisitor Name</label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+                              <input type="text" class="form-control visi_form" appAlphabetOnly maxlength="40"
+                                 minlength="2" id="txtval" (input)="removeNonAlphabets($event)">
+
+                           </div>
+                           <!-- </form> -->
+                        </div>
+
+
+
+                        <div class="col-lg-6 col-md-6 col-12">
+                           <!-- <label for="Purpose">ID Proof</label> -->
+                           <label for="idProof" class="file-label">
+                              ID Proof covisi<span class="file-format" style="color: #8b9bba;">(PNG/ JPEG/ PDF)</span>
+                              <span class="file-size" style="color: #8b9bba;">Max size 2MB</span>
+                              <!-- <i class="fa fa-upload file-icon"></i> -->
+                              <!-- <img src="../assets/img/arrowup.png" style="height: 18px;margin-left: 10px;"> -->
+                              <img style="margin-left: 20px; cursor: pointer;" src="../assets/img/fi-sr-file.png"
+                                 height="20" (click)="triggerFileInput1()">
+                              <img id="downImg" *ngIf="filterlist.length!=0 && showcovisiImage"
+                                 src="../assets/img/download.gif" class="ms-2 mt-2" style="height: 25px;"
+                                 (click)="downloadImage1()">
+                              <!-- <img  id = "downImg" *ngIf="filterlist.length!=0" src="../assets/img/download.gif" class="ms-2 mt-2" style="height: 25px;"  (click)="downloadImage1New()"> -->
+                              <p style="display: inline; font-size: 10px;" *ngIf="covisifilnm==null">File Name</p>
+                              <p style="display: inline; font-size: 10px;" *ngIf="covisifilnm!=null">{{covisifilnm}}</p>
+                              <!-- Hidden file input -->
+                              <input *ngIf="uploadImage1!=''" type="file" #CovisifileInput
+                                 (change)="incomingfile1($event)" accept="image/*" style="display: none;">
+                           </label>
+                           <!-- <input type="email" class="form-control visi_form"    formControlName="IDProof"> -->
+                           <!-- <label  for="Visitor Category" class="newlable">ID Proof</label> -->
+                           <select id="getIdproof" class="form-control visi_form1 " (change)="getIdproof($event)">
+                              <option value="">-- Select --</option>
+                              <option value="AadhaarCard">Aadhar Card</option>
+                              <option value="PanCard">Pan Card</option>
+                              <!-- <option value="VoterId">Voting Card</option>
+                              <option value="DrivingLicence">Driving Licence</option> -->
+                           </select>
+
+
+                        </div>
+
+
+                        <!-- <div class="col-lg-1 col-md-0 col-12"></div>  -->
+                     </div>
+
+                     <div class="row">
+                        <!-- <div class="col-lg-1 col-md-6 col-12"></div>  -->
+                        <div class="col-lg-6 col-md-6 col-12">
+                           <label for="name of visitor">CoVisitor Contact No.</label><img
+                              src="../assets/images/asterisk.png" class="req_icon">
+                           <input type="text" class="form-control visi_form" numbersOnly minlength="10" maxlength="10"
+                              id="txtval2" (input)="selectMobile($event)" (keypress)="preventNonNumeric($event)">
+
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-12">
+
+
+
+                           <!-- <div class="pt-2"> -->
+                           <!-- <label for="Purpose">ID Proof No.</label>
+                         <input type="email" class="form-control visi_form"   id="txtvalIDProof"  >
+                   
+                         <div *ngIf="validationMessage" class="text-danger">
+                            {{ validationMessage }}
+ 
+                            
+                          </div> -->
+
+
+                           <label for="Purpose">ID Proof No.</label>
+                           <input type="text" class="form-control visi_form" id="txtvalIDProof"
+                              (input)="updateIDProofValidation1()"
+                              [attr.maxlength]="selectedIDProof === 'AadhaarCard' ? '12' : null" />
+                           <div *ngIf="validationMessage1" class="text-danger">
+                              {{ validationMessage1 }}
+                           </div>
+                           <!-- <label for="Purpose">ID Proof No.</label>
+                          <input type="text" class="form-control visi_form" id="txtvalIDProof"
+                                 [(ngModel)]="idProofValue" 
+                                 [pattern]="selectedIDProof ? getPatternForSelectedIDProof() : ''"
+                                 #idProofInput="ngModel"
+                                 (input)="clearValidationMessage(idProofInput)">
+                          <div *ngIf="idProofInput?.invalid && idProofInput?.touched" class="text-danger">
+                            {{ validationMessage }}
+                          </div> -->
+
+                           <!-- </div>  -->
+
+
+                        </div>
+
+                        <!-- <div class="col-lg-1 col-md-0 col-12"></div>  -->
+                     </div>
+
+                     <div class="row">
+                        <!-- <div class="col-lg-1 col-md-6 col-12"></div>  -->
+                        <div class="col-lg-6 col-md-6 col-12">
+                           <label _ngcontent-man-c63="" for="gender">Gender</label><img
+                              src="../assets/images/asterisk.png" class="req_icon"><br>
+                           <input type="radio" name="gender" value="M" id="gender" (click)="getMaleID($event)" checked>
+                           <label style="font-size: 12px;color: gray;margin-left: 10px">Male</label>
+                           <input type="radio" style="margin-left: 10px;" name="gender" id="fgender" value="F"
+                              (click)="getFemaleID($event)"> <label
+                              style="font-size: 12px;color: gray;margin-left: 10px;">Female</label>
+                        </div>
+                     </div>
+                     <div class="row">
+                        <!-- <div class="col-lg-1 col-md-6 col-12"></div>  -->
+                        <div class="col-lg-6 col-md-6 col-12">
+                           <button class="btn btn_addnew" style="padding: 7px 20px;border-radius: 10px;"
+                              (click)="addCovisi()" *ngIf="showEdit && view!=2"> <img src="assets/images/plus.png"
+                                 style="cursor: pointer;height: 20px;"><span style="color: #0036c8;
+                ;">Add More</span></button>
+                           <!-- <button class="btn btn_next1" id="btn" (click)="addCovisi()" *ngIf="showEdit">Save Covisitor</button> -->
+                           <!-- <button class="btn btn_next1" id="btn" (click)="updateCovisi()" *ngIf=" showUpdate">Update Covisitor</button> -->
+                           <button class="btn btn_addnew" (click)="updateCovisi()"
+                              style="padding: 7px 20px;border-radius: 10px;" *ngIf="showUpdate  && view!=2"> <img
+                                 src="assets/images/plus.png" style="cursor: pointer;height: 20px;"><span style="color: #0036c8;
+             ;">Update Visitor</span></button>
+                        </div>
+                     </div>
+                     <div class="row pt-2">
+                        <!-- <div class="col-lg-1 col-md-6 col-12"></div> -->
+                        <div class="col-lg-12 col-md-6 col-12  a">
+                        </div>
+                        <div class="col-lg-1 col-md-6 col-12"></div>
+                        <div class="col-lg-1 col-md-6 col-12"></div>
+                        <div class="col-lg-12 col-md-6 col-12 ">
+                           <table class="table table-borderless table-responsive1 mt-3">
+                              <thead style="background-color: #0035c8;color: #fff;">
+                                 <tr>
+                                    <th style="min-width: unset;">Sr.No1</th>
+                                    <th>CoVisitor Name</th>
+
+                                    <th>CoVisitor Contact</th>
+                                    <th *ngIf="view!=2">Edit</th>
+                                    <th *ngIf="view!=2">Delete</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr class="apoointment_tablerow" *ngFor="let item of covisitors;let i=index">
+                                    <td>{{i+1}}</td>
+                                    <td>{{item.covisiName}}</td>
+                                    <td>{{item.covisiNumber}}</td>
+                                    <!-- <td>
+                                  <a class="edit" title="Edit"  (click)="editArr(i)"><i class="material-icons" style="cursor: pointer;">&#xE254;</i></a> 
+                                 
+                              </td>
+                              <td>
+                            
+                               <a class="delete" title="Delete"  (click)="deleteArr(i)"><i class="material-icons" style="cursor: pointer;">&#xE872;</i></a>
+                           </td> -->
+
+                                    <td *ngIf="view!=2">
+                                       <img src="assets/img/fi-sr-pencil.png" height="16px" class="check_icon"
+                                          (click)="editArr(i)">
+                                    </td>
+                                    <td *ngIf="view!=2">
+
+                                       <img src="../assets/img/delete.png" class="check_icon" height="16px"
+                                          (click)="deleteArr(i,item.covisiid)">
+
+                                    </td>
+                                 </tr>
+
+                              </tbody>
+                           </table>
+                           <!-- btn new -->
+                           <div class="col-lg-12" style="text-align: end;padding: 0;">
+                              <button class="btn btn_next" id="btn" (click)="nextAdd1()">Next</button>
+                           </div>
+                           <!-- <button class="btn btn_next" id="btn" (click)="nextAdd1()" >Next</button> -->
+                           <!-- btn new -->
+                        </div>
+                        <!-- <div class="col-lg-1 col-md-0 col-12"></div>  -->
+
+                     </div>
+
+                     <div class="row pb-3 pt-2">
+                        <div class="col-lg-6 col-md-6 col-12 text-right">
+
+                           <!-- <button class="btn btn_next1" id="btn" (click)="addCovisi()" *ngIf="showEdit">Save Covisitor</button>
+                     <button class="btn btn_next1" id="btn" (click)="updateCovisi()" *ngIf=" showUpdate">Update Covisitor</button> -->
+
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-12 text-left">
+                           <!-- <button class="btn btn_next" id="btn" (click)="nextAdd1()" >Next</button> -->
+                           <!-- <button class="btn btn_next" id="btn" (click)="Cancel()" >Cancel</button> -->
+                        </div>
+                     </div>
+                  </div>
+                  <!-- Covisitor Details  end-->
+                  <!-- Appointment details information start -->
+                  <!-- <div class="tab-pane fade show active" style="background-color: #fff;" *ngIf="(appoinment && !bulkUpload) "> -->
+                  <div class="tab-pane fade show active" style="background-color: #fff;">
+
+                     <div class="row mt-3">
+                        <!-- <div class="col-lg-2"></div> -->
+
+
+
+                        <div class="col-lg-6 col-md-6 col-12">
+
+
+                           <!-- <div class="pt-2" *ngIf="roleName=='Admin' && tenant=='false'">
+                              <label for=" visitor-company"> Branch to Visit</label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+
+                              <select class="form-control visi_form" formControlName="branch"
+                                 (change)="selectBranch($event)">
+                                 <option value="0">--Select Branch--</option>
+                                 <option *ngFor="let data of branchList" value="{{data.branchID}}">{{data.branchName}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.branch">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('branch')?.hasError(validation.type) && (addAppointmentForm.get('branch')?.dirty || addAppointmentForm.get('branch')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div> -->
+
+
+                           <div class="pt-2" *ngIf="roleName=='Admin' && tenant=='true'  ">
+                              <label for=" visitor-company"> Company to Visit</label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+
+                              <select class="form-control visi_form" formControlName="branch" (change)="selectBranch()">
+                                 <option value="0">--Select Company--</option>
+                                 <option *ngFor="let data of branchList" value="{{data.branchID}}">{{data.branchName}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.branch">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('branch')?.hasError(validation.type) && (addAppointmentForm.get('branch')?.dirty || addAppointmentForm.get('branch')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                              <!-- <input type="text" class="form-control visi_form"  placeholder="Enter Branch"  formControlName="branch"> -->
+                           </div>
+
+
+                           <div class="pt-2" *ngIf=" roleName=='Security' && tenant=='true' ">
+
+                              <label *ngIf="tenant=='true'" for=" visitor-company"> Company to Visit</label><img
+                                 *ngIf="tenant" src="../assets/images/asterisk.png" class="req_icon">
+                              <select class="form-control visi_form" formControlName="branch" (change)="selectBranch()">
+                                 <option value="">--Select--</option>
+                                 <option *ngFor="let data of branchList" value="{{data.branchID}}">{{data.branchName}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.branch">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('branch')?.hasError(validation.type) && (addAppointmentForm.get('branch')?.dirty || addAppointmentForm.get('branch')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                              <!-- <input type="text" class="form-control visi_form"  placeholder="Enter Branch"  formControlName="branch"> -->
+                           </div>
+
+                           <!-- <div class="pt-2" *ngIf="(roleName=='BranchAdmin' || roleName=='User')  && tenant!='true'">
+
+                              <label for=" visitor-company">Branch to Visit </label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+                              <input type="text" class="form-control visi_form" readonly formControlName="branch">
+                           </div> -->
+
+                           <div class="pt-2" *ngIf="(roleName=='BranchAdmin' || roleName=='User')   && tenant=='true'">
+
+                              <label for=" visitor-company">Company Name </label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+                              <input type="text" class="form-control visi_form" readonly formControlName="branch">
+                           </div>
+
+                           <!-- <div class="pt-2" *ngIf="roleName!='User'">
+                              <label>Department to Visit</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <select class="form-control visi_form" formControlName="department"
+                                 (change)="selectDept()">
+                                 <option value="">--Select Department--</option>
+                                 <option *ngFor="let item of departmentList" value="{{item.deptID}}">{{item.deptName}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.department">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('department')?.hasError(validation.type) && (addAppointmentForm.get('department')?.dirty || addAppointmentForm.get('department')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+                           </div> -->
+
+                           <!-- <div class="pt-2"  *ngIf="roleName!='User'">
+    <label >Department to Visit</label><img src="../assets/images/asterisk.png" class="req_icon">
+    <select class="form-control visi_form" formControlName="department">
+      
+       <option *ngFor="let item of departmentList" value="{{item.deptID}}">{{item.deptName}}</option>
+    </select>
+ </div> -->
+
+                           <!-- <div class="pt-2" *ngIf=" roleName=='User'">
+
+                              <label for=" visitor-company">Department to Visit</label><img
+                                 src="../assets/images/asterisk.png" class="req_icon">
+                              <input type="text" class="form-control visi_form" readonly formControlName="department">
+                           </div> -->
+
+
+                           <!-- host -->
+                           <!-- <div class="pt-2" *ngIf="roleName=='Admin' || roleName=='BranchAdmin'">
+                              <label for=" visitor-company">Host Name</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <select class="form-control visi_form" formControlName="empId">
+                                 <option value="" selected>--Select HostName--</option>
+                                 <option *ngFor="let item of HostMasterList" (change)="getHostID($event)"
+                                    value="{{item.empsrno}}">{{item.emp_Name}}</option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.empId">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('empId')?.hasError(validation.type) && (addAppointmentForm.get('empId')?.dirty || addAppointmentForm.get('empId')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+
+                           </div> -->
+                           <!-- <div class="" *ngIf="roleName=='User' || roleName=='BranchAdmin' "> -->
+                           <!-- <div class="" *ngIf="roleName=='User'  ">
+                              <label for=" visitor-company">Host Name </label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                              <input type="text" class="form-control visi_form" formControlName="empId" readonly>
+                           </div> -->
+
+                           <!-- <div class="" *ngIf="roleName=='Security' ">
+                              <label for=" visitor-company">Host Name</label><img src="../assets/images/asterisk.png"
+                                 class="req_icon">
+                     
+
+                              <select class="form-control visi_form" formControlName="empId"
+                                 (change)="onEmployeeChange1($event)">
+                                 <option value="" selected>--Select Host--</option>
+                                 <option *ngFor="let item of HostMasterList" value="{{item.empsrno}}">{{item.emp_Name}}
+                                 </option>
+                              </select>
+                              <div class="validation-errors">
+                                 <ng-container *ngFor="let validation of validation_messages.empId">
+                                    <div class="error-message"
+                                       *ngIf="addAppointmentForm.get('empId')?.hasError(validation.type) && (addAppointmentForm.get('empId')?.dirty || addAppointmentForm.get('empId')?.touched)">
+                                       {{ validation.message }}
+                                    </div>
+                                 </ng-container>
+                              </div>
+
+
+                           </div> -->
+
+                           <!-- <div class="pt-2">
+                              <label for="Area">Entry Gate</label>
+                              <select class="form-control visi_form" formControlName="GateId">
+                                 <option value="">--Select Gate--</option>
+                                 <option *ngFor="let item of Gatelist" value="{{item.gateID}}">{{item.gateName}}
+                                 </option>
+                              </select>
+                           </div> -->
+                           <!-- <div class="pt-2">
+                              <label for="Area">Select Access Point</label>
+                              <select class="form-control visi_form" formControlName="AccessPointID">
+                                 <option value="">--Select Accesspoint--</option>
+                                 <option *ngFor="let item of AccessList" value="{{item.accessPointID}}">
+                                    {{item.accessPointName}}</option>
+                              </select>
+                           </div> -->
+
+
+                           <!-- host -->
+
+
+
+
+
+
+
+
+
+
+                           <!-- <div class="pt-2">
+    <label for="Area">Purpose</label><img src="../assets/images/asterisk.png" class="req_icon">
+    <select class="form-control visi_form" formControlName="purpose">
+       <option value="" selected>Select</option>
+       <option *ngFor="let item of purposeList" value="{{item.srno}}">{{item.purpose}}</option>
+    </select>
+   
+ </div> -->
+                           <!-- <div class="pt-2">
+    <label for="Purpose">Asset</label>
+    <input type="email" class="form-control visi_form"    formControlName="assets">
+ </div>   -->
+
+                           <!-- <div class="pt-2"  *ngIf="visiCat==='No'">
+    <label for=" visitor-company"> Approval Authority</label><img src="../assets/images/asterisk.png" class="req_icon">
+    <select class="form-control visi_form" formControlName="autherityPerson" >
+       <option value="" selected>Select</option>
+      
+       <option *ngFor="let item of autherityList" value="{{item.empsrno}}">{{item.emp_Name}}</option>
+    </select>
+    
+ </div>  -->
+
+
+                        </div>
+
+
+                     </div>
+                     <!-- IT Asset / Security Level -->
+
+                     <div class="row mt-3">
+
+                        <div class="col-md-12">
+                           <div class="text-center mt-2">
+                              <!-- <button class="btn btn_save" type="submit" id="btnSave"  [disabled]="isButtonDisabled.invalid"   *ngIf="filterlist.length==0 || status!=1"  (click)="Save()">Submits</button> -->
+                              <button class="btn btn_save" style="font-weight: 400; width: 250px;" type="submit"
+                                 [disabled]="!isChecked || isSubmitting" id="btnSave"
+                                 *ngIf="filterlist.length==0 || status!=1" (click)="Save()">Submit</button>
+                              <!-- <button class="btn btn_save" style="font-weight: 400;"
+                                 *ngIf="(filterlist.length!=0 && status==1) && ( filterInDate=='null' && view!='2')"
+                                 (click)="Update()">Update</button>&nbsp; -->
+                              <!-- <button class="btn btn_save" style="font-weight: 400;" (click)="Cancel()">Cancel</button> -->
+
+                           </div>
+
+                        </div>
+                     </div>
+                     <div class="row pb-3 pt-5">
+                        <!-- <div class="col-md-12 col-12 text-left">
+ <button class="btn btn_save" type="submit" id="btnSave" *ngIf="filterlist.length==0 || status!=1"  (click)="Save()">Save</button>
+ <button class="btn btn_save" *ngIf="filterlist.length!=0 && status==1"(click)="Update()">Update</button>&nbsp;
+ <button class="btn btn_save" (click)="Cancel()">Cancel</button>
+ 
+ </div> -->
+                     </div>
+                  </div>
+                  <!-- Appointment details information end -->
+               </div>
+            </form>
+            <!-- <div class="tab-content pt-2 col-12" id="myTabContent" *ngIf="showList && !bulkUpload">
+          <div class="tab-pane fade show active">
+          
+              <div class="col-12 appointment_row_new  a pt-2">
+                <div class="row">
+                   <div class="col-lg-8 col-md-6 col-12">
+                      <div class="mb-4 cre_apt">
+                         <span class="create_apt_title">Search Visitor list</span>
+                      </div>
+                   </div>
+                   <div class=" col-lg-3 col-md-4 col-12" >
+                   </div>
+                   <div class="col-lg-1 col-md-2 col-12" style="margin-top: -17px;">
+                      <button type="button" class="close" (click)="back()"><img src="../assets/images/Back.png" class="close_icon"></button>
+                   </div>
+ 
+                </div>
+            
+             </div> 
+           
+               
+             
+            
+             <div class="col-12 appointment_row1 pt-3">
+                <table class="table table-borderless table-responsive apoointment_table1">
+                   <thead>
+                      <tr>
+                         <th style="min-width: unset;">Sr.No</th>
+                         <th>Visitor Name</th>
+                         <th>Visitor Company</th>
+                         <th>Visitor Contact</th>
+                         <th>Visited  Date</th>
+                         <th>Select</th>
+                      </tr>
+                   </thead>
+                   <tbody>
+                      <tr class="apoointment_tablerow" *ngFor="let data of appoinmentList | filter:searchTerm | paginate: {itemsPerPage: 5, currentPage: page, totalItems: totalRecords } ; let i=index">
+                       
+                        <td> {{(page-1) * 5 + i + 1}}</td>
+                        <td>{{data.visiName}}</td>
+                        <td>{{data.visiCompany}}</td>
+                        <td>{{data.visiMobileNo}}</td>
+ 
+                        <td>
+                            {{data.appDatefrom | date:'dd-MM-yyyy'}}
+                        
+                        </td>
+                        <td>
+                           <div>
+                              <img src="../assets/images/Group 2616.png" class="check_icon" (click)="editVisitor(data.appID,data.covisiid)">
+                           
+                           </div>
+                        </td>
+                      </tr>
+                 
+                   </tbody>
+                </table>
+                <pagination-controls
+                (pageChange)="pageChanged($event)"
+                (pageBoundsCorrection)="pageChanged($event)"
+                maxSize="9"
+                directionLinks="true"
+                autoHide="true"
+                responsive="true"
+                previousLabel="Previous"
+                nextLabel="Next"
+                screenReaderPaginationLabel="Pagination"
+                screenReaderPageLabel="page"
+                screenReaderCurrentLabel="You're on page">
+          </pagination-controls>
+             </div>
+          </div>
+          </div> -->
+
+            <!-- new pick from existenece -->
+
+            <!-- new Design -->
+
+            <div class="row" *ngIf="showList && !bulkUpload">
+
+               <!-- <div style="margin: 0px;padding: 0px;align-items: space-between;" class="col-lg-12">
+          <h4 style="margin: 0px;padding: 0px;color:#0834C9;">Branch List</h4>
+          
+             <button  class="btn btn_addnew" (click)
+             ="addNew()"> <img src="../assets/images/add.png" style="cursor: pointer;margin: 0px;padding: 0px;" > Add New</button>
+       
+       </div> -->
+
+               <div class="col-md-6 col-12" style="padding-left: 0px;">
+                  <img src="assets/images/leftarrow.png" alt="" height="40px"
+                     style="margin: 0px;padding: 0px;margin-bottom: 5px;" (click)="goBackList()">
+                  <h5
+                     style="margin: 0px;padding: 0px;margin-left: 10px;margin-top: 30px !important;color:#0834C9;display: inline;">
+                     Existing Visitors List</h5>
+               </div>
+               <div class="col-md-6 col-12 mt-1" style="text-align: end;">
+
+                  <div class="form-group has-search pt-2 mr-2" style="display: inline-block;">
+                     <!-- <span class="fa fa-search fa-2x form-control-feedback" style="padding-left: 10px;">
+             </span> -->
+                     <span class=" form-control-feedback">
+
+                        <img src="assets/img/search.png" alt="" class="form-control-feedback"
+                           style="height: 20px;margin-left: 10px;width: 19px; margin-top: 10px;">
+                     </span>
+                     <input type="text" class="form-control searchbox3" style="padding-left: 40px;" placeholder="Search"
+                        [(ngModel)]="searchTerm">
+                  </div>
+
+                  <!-- <button class="btn btn_addnew2" (click)
+          ="addNew()"> <img src="assets/images/plus.png" style="cursor: pointer;height: 20px;" ><span style="color:  #8F9BBA;
+    ;">Add New</span></button> -->
+               </div>
+
+
+
+               <!-- <div class="col-12 appointment_row1 mt-3"> -->
+               <table class="table table-borderless table-responsive1 mt-3 ">
+                  <thead style="background-color: #0035c8;color: #fff;">
+                     <tr>
+                        <th style="min-width: unset;">Sr.No</th>
+                        <th>Visitor Name</th>
+                        <!-- <th>Visitor Company</th> -->
+                        <!-- <th>Visitor Contact</th> -->
+                        <th>Host Name</th>
+                        <th>Last Visited Date</th>
+                        <th style="text-align: center;">Select</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr class="apoointment_tablerow"
+                        *ngFor="let data of appoinmentList | filter:searchTerm | paginate: {itemsPerPage: 5, currentPage: page, totalItems: totalRecords } ; let i=index">
+                        <td> {{(page-1) * 5 + i + 1}}</td>
+                        <td style="line-height: 1.2;">{{data.visiName}} <br><small>{{data.visiCompany}}</small>
+                           <br><small>{{data.visiMobileNo}}</small>
+                        </td>
+                        <!-- <td>{{data.visiCompany}}</td> -->
+
+                        <!-- <td>{{data.visiMobileNo}}</td> -->
+                        <td style="line-height: 1.2;">{{data.hostName}} <br> <small
+                              style="color: #b3b3b3;">{{data.hostDeprt}}</small></td>
+                        <td>
+                           {{data.appDatefrom | date:'dd-MM-yyyy'}}
+                           <!-- <div>
+                      <img src="../assets/images/Subtraction 4.png" class="check_icon" (click)="edit(data.empid)">
+                      <img src="../assets/images/Icon ionic-md-close-circle.png" class="check_icon" (click)="delete(data.empid)">
+                   </div> -->
+                        </td>
+                        <td style="text-align: center;">
+                           <div>
+                              <!-- <img src="../assets/images/Group 2616.png" class="check_icon" (click)="editVisitor(data.appID,data.covisiid)"> -->
+                              <img src="../assets/img/pickfrom.png" style="height: 20px;margin: 0px;"
+                                 (click)="editVisitor1(data.appID,data.covisiid)">
+                              <!-- <img src="../assets/images/Icon ionic-md-close-circle.png" class="check_icon" (click)="delete(data.empid)"> -->
+                           </div>
+                        </td>
+                     </tr>
+                  </tbody>
+               </table>
+               <pagination-controls (pageChange)="pageChanged($event)" (pageBoundsCorrection)="pageChanged($event)"
+                  maxSize="9" directionLinks="true" autoHide="true" responsive="true" previousLabel="Previous"
+                  nextLabel="Next" screenReaderPaginationLabel="Pagination" screenReaderPageLabel="page"
+                  screenReaderCurrentLabel="You're on page"> </pagination-controls>
+
+
+            </div>
+            <!-- </div> -->
+
+
+
+            <!-- new pick from existenece -->
+
+            <div class="tab-content pt-2 col-12" id="myTabContent" *ngIf="bulkUpload">
+               <div class="tab-pane fade show active">
+                  <!-- pp -->
+                  <!-- 1 -->
+                  <div class="col-lg-12">
+                     <div style="text-align: right;">
+                        <a target="_blank" download="AppoinmentBulkUpload.xlsx"
+                           href="assets/file/AppoinmentBulkUpload.xlsx">
+                           <img src="../assets/images/Group 3276.png" alt="download" style="cursor: pointer;">
+                        </a>
+                     </div>
+
+                  </div>
+                  <!-- 2 -->
+                  <div class="row">
+                     <div class="col-lg-12">
+                        <h5 style="color: #018dff; text-align: center; font-weight: 700;margin-top: 10px;">Appoinment
+                           Bulk Upload </h5>
+                     </div>
+                  </div>
+                  <!-- 3 -->
+                  <div class="col-lg-12">
+                     <div style="border: 2px solid #ebebeb;
+             text-align: center;
+             padding: 80px 0;
+             margin-bottom: 20px;
+             border-radius: 20px;margin-top: 10px;">
+                        <img src="../assets/images/Icon awesome-upload.png" alt="upload">
+                        <p *ngIf="filnm==null">File Name</p>
+                        <p *ngIf="filnm!=null">{{filnm}}</p>
+                        <!-- <div class="col-lg-12 btn-file"><img src="../assets/images/Group 3275.png" alt="upload button" style="height: 38px;"><input type="file" (change)=incomingfile($event) ></div> -->
+                        <div class="row text-center">
+                           <div class="col-lg-4 "></div>
+                           <div class="col-lg-4 ">
+                              <!-- <div class=" "> -->
+                              <button class="btn  btn-file">Choose File
+                                 <input type="file" (change)=incomingfile($event)>
+
+                              </button>
+
+                              <!-- <img src="../assets/images/Group 3275.png" alt="upload button" style="height: 38px;cursor: pointer;"> -->
+                              <!-- </div> -->
+                           </div>
+                           <div class="col-lg-4"></div>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- 4 -->
+                  <div class="col-lg-12" style="text-align: center;">
+                     <div class="row pb-3 pt-5">
+                        <div class="col-md-12 col-12 text-center">
+                           <button class="btn btn_blue" type="submit" id="btnexcel"
+                              (click)="uploadVisitor()">Save</button>
+
+                           <button class="btn btn_blue margintop10" (click)="Cancel()"
+                              style="margin-left: 15px;">Cancel</button>
+
+                        </div>
+                     </div>
+                  </div>
+                  <!-- /pp -->
+                  <!-- <div  class="row justify-content-center pt-4">
+                   <div  class="col-md-10 col-12">
+                      <div  class="card">
+                         <div  class="card-body pb-5">
+                            <h5  class="pt-4 pb-3" style="color: #018dff; text-align: center; font-weight: 700; margin-right: 50px;">Appoinment Bulk Upload </h5>
+                            <div  class="row justify-content-center pt-3">
+                               <div  class="col-md-5 col-sm-10 col-12">
+                                  <label  class="emp_lable">Select File</label><br >
+                                  <div  style="display: flex;">
+                                     <span  class="btn btn-primary btn-file"> Choose File <input  type="file" (change)=incomingfile($event)></span><span ></span>
+                                     
+                                  
+                                         <span  class="btn btn-primary btn-file">Download <input  type="button"></span><span > -->
+                  <!-- <a  target="_blank" download="EmployeeMaster.xlsx" title="Download Sample File" href="assets/file/EmployeeMaster.xlsx">
+                                     <img  src="../assets/images/Group 2559.png" style="max-width: 55%!important; margin-left: 14px!important; margin-top: 3px!important;"></a></span> -->
+                  <!-- </div>
+                                  <div class="col-md-10 col-sm-10 col-12 text-center">
+                                     <label style="color: red;">{{filnm}}</label>
+                                  </div>
+                                  <div style="display: flex; margin-top: 40px;">
+                                     <span  class="btn btn-primary btn-file">
+                                        <a  target="_blank" download="AppoinmentBulkUpload.xlsx" href="assets/file/AppoinmentBulkUpload.xlsx">
+                                           Download Sample File 
+                                        </a>
+                                     </span>
+                                     <br/>
+                                  </div>
+                                  <div  class="col-md-10 col-sm-10 col-12 text-center"><label  style="color: red;"></label></div>
+                               </div>
+                            </div>
+                            <div  class="row justify-content-center pt-3 pb-3">
+                               <div  class="col-md-4 col-sm-10 col-12 text-center" style="margin-right: 50px;"><button type="submit"  id="btnexcel" class="btn btn-upload" (click)="uploadVisitor()"> Upload</button></div>
+                            </div>
+                         </div>
+                      </div>
+                   </div>
+                </div> -->
+
+
+
+
+
+               </div>
+            </div>
+
+         </div>
+
+      </div>
+   </div>
+
+</div>
+<div class="container-fluid bg-white" style="width: 85%;">
+   <img style="height: auto; width: 100%;" src="assets/img/Group 1000004640.png" class="req_icon">
+</div>
+<!-- version label -->
+<div class="container-fluid bg-white" style="width: 85%; text-align: right; padding: 0 15px 8px;">
+   <small style="color: #8b9bba; font-size: 11px;">Version:v1</small>
+</div>
+<!-- new design -->
+
+
+
+
+<!-- appoinntment details send to whatsup -->
+
+
+<!-- <div class="container" >
+   <div id="appointmentDetails" style="background-color: #fff;" class="card-container text-left">
+  
+     <img src="assets/img/_2782890149008.png" alt="SmartGate Logo" class="header-logo">
+ 
+  
+ 
+     <div class="appointment-details mt-3">
+       <p>Dear Namrata, your meeting is Confirmed<br> with <span class="highlight">Mr. Amit Pawar</span></p>
+       <p>From <span class="highlight">Daccess Security Systems</span>, details as below on</p>
+       <p><span class="highlight">4<sup>th</sup> Oct, 2024</span><br>10:00 AM to 3:00 PM</p>
+       <p>Please note your Appointment ID is: <span class="highlight">12572299</span></p>
+       <p class="highlight">Thank You!</p>
+     </div>
+ 
+      <div style="text-align: right !important;">
+       <img src="assets/img/girl-ill.png" alt="Illustration" class="illustration">
+      </div>
+    
+   </div>
+ </div> -->
+
+
+
+
+<!-- appoinntment details send to whatsup -->
+
+
+
+<!-- <div style="background-color: #fff; max-width: 600px; padding: 20px; border: 2px solid #007bff; border-radius: 10px;">
+    <img src="assets/img/_2782890149008.png" alt="SmartGate Logo" style="width: 90px; margin-top: 20px;">
+ 
+    <div class="appointment-details" style="text-align: left; margin-top: 20px;">
+      <p>Dear {{VisiName}}, your meeting is Confirmed<br> with <span style="font-weight: bold; color: #000;">{{selectedEmployeeName}}</span></p>
+      <p>From <span style="font-weight: bold; color: #000;">{{compName}}</span>, details as below on</p>
+      <p><span style="font-weight: bold; color: #000;">4<sup>th</sup> Oct, 2024</span><br>10:00 AM to 3:00 PM   {{getfromDate}} {{getfromTime}} to {{gettoTime}}</p>
+      <p>Please note your Appointment ID is: <span style="font-weight: bold; color:#000">{{visiId}}</span></p>
+      <p style="font-weight: bold; color:#000">Thank You!</p>
+    </div>
+    <div style="text-align: right;">
+      <img src="assets/img/girl-ill.png" alt="Illustration" style="width: 100%; max-width: 300px;">
+    </div>
+  </div> -->
+
+
+
+<!-- Modal -->
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+   aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered-custom" role="document">
+      <div class="modal-content">
+         <div class="d-flex justify-content-end mr-2">
+            <img src="assets/img/fi-sr-cross-circle.png" alt="" class="close" data-dismiss="modal" aria-label="Close"
+               style="height: 24px;padding: 0px 5px;padding-top: 4px;">
+         </div>
+         <div class="modal-header justify-content-center position-relative" style="border: none;padding: 0;">
+            <h5 class="modal-title" id="exampleModalLabel" style="color: black;">Visit Confirmation!</h5>
+         </div>
+         <div class="modal-body text-center mt-3 mb-3">
+            <p>Your visit request has been submitted successfully.</p>
+            <p>You will receive an acknowledgment once the host approves it.</p>
+            <button style="cursor: pointer;background-color: #0035c8;padding: 7px 20px;color: #fff;border: none;"
+               data-dismiss="modal" (click)="disablePage()">OK</button>
+         </div>
+      </div>
+   </div>
+</div>

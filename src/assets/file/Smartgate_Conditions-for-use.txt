@@ -1,0 +1,73 @@
+
+
+Effective Date: [Date]
+
+These Terms and Conditions ("Terms") govern your use of the Smartgate ("Visitors Management System"), provided by Daccess Security System PVT. LTD, Baner, Pune ("Company," "we," "us," or "our"). By accessing or using our Smartgate software, you ("User," "Host," or "Visitor") agree to comply with and be bound by these Terms. If you do not agree to these Terms, please do not use the Smartgate.
+
+1. Use of the Smartgate
+
+Eligibility: You must be at least 18 years of age to use the Smartgate.By using the system, you represent and warrant that you are at least 18 years old.
+Authorized Users: The Smartgate may be used by both hosts (organization administrators) and visitors. Hosts are responsible for managing and approving visitors, while visitors are responsible for providing accurate personal details during the check-in process.
+License to Use: We grant you a limited, non-exclusive, non-transferable license to use the Smartgate for its intended purposes. You may not copy, modify, distribute, sell, or reverse-engineer the Smartgate.
+
+2. Visitor Responsibilities
+
+Accuracy of Information: Visitors must provide accurate, up-to-date information when signing in or scheduling a visit, including but not limited to name, contact details, company affiliation, and purpose of visit.
+Compliance with Policies: Visitors must comply with all applicable laws, regulations, and the host’s policies, including security or safety procedures while on the premises.
+No Unauthorized Access: Visitors must not attempt to bypass any security features of the Smartgate or attempt to access areas of the premises without authorization.
+
+3. Host Responsibilities
+
+Management of Visitors: Hosts are responsible for approving, denying, and monitoring visitor requests. Hosts must ensure that the Smartgate is used in accordance with their organization’s security, safety, and privacy policies.
+Account Information: Hosts are responsible for maintaining the confidentiality of their login credentials and ensuring that their account is only accessed by authorized individuals.
+Compliance with Regulations: Hosts must ensure that visitor management processes are in compliance with applicable data protection and privacy laws, including but not limited to GDPR, CCPA, and other local regulations.
+
+4. Data Collection and Privacy
+
+Data Collected: We collect personal information from visitors and hosts, such as name, email address, phone number, and visit details, for the purpose of managing visits and ensuring security.
+Data Use: Personal information will be used solely for the purpose of providing and improving the Smartgate and ensuring the safety and security of the premises.
+Data Protection: We employ reasonable security measures to protect your data from unauthorized access. Please refer to our Privacy Policy for more details on how we handle your personal information.
+
+5. Prohibited Activities
+
+You agree not to:
+Use the Smartgate for any unlawful, fraudulent, or harmful purpose.
+Distribute any malware, viruses, or other harmful software through the Smartgate.
+Access or attempt to access accounts or data not belonging to you.
+Interfere with or disrupt the Smartgate or servers in any way.
+Use the Smartgate to harass, threaten, or harm others.
+
+6. Termination
+
+We may suspend or terminate your access to the Smartgate at any time, without prior notice, if we determine that you have violated these Terms or engaged in illegal, unethical, or harmful behavior. Upon termination, your right to use the Smartgate will immediately cease, and you must stop all use of the system.
+
+7. Intellectual Property
+
+Ownership: All intellectual property rights, including copyrights, trademarks, and trade secrets, associated with the Smartgate are owned by [Your Company Name].
+No Transfer of Rights: Nothing in these Terms grants you any rights in the Smartgate except for the limited license to use the software as described above.
+
+8. Limitation of Liability
+
+To the fullest extent permitted by law, [Your Company Name] is not liable for any indirect, incidental, special, or consequential damages arising out of or related to your use of the Smartgate,including but not limited to loss of data, business interruption, or personal injury, even if we were advised of the possibility of such damages.
+
+9. Indemnification
+
+You agree to indemnify, defend, and hold harmless [Your Company Name], its officers, directors, employees, and affiliates from any claims, losses, liabilities, or damages, including legal fees, arising out of or related to your use of the Smartgate or violation of these Terms.
+
+10. Governing Law
+
+These Terms will be governed by and construed in accordance with the laws of [Your jurisdiction], without regard to its conflict of law principles. Any disputes arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the courts located in [Your jurisdiction].
+
+11. Modifications to the Terms
+
+We may update these Terms at any time by posting the revised version on our website or within the Smartgate platform. The revised Terms will become effective immediately upon posting. It is your responsibility to review the Terms periodically to stay informed about any updates.
+
+12. Contact Us
+
+If you have any questions or concerns regarding these Terms or your use of the Smartgate, please contact us at:
+
+DACCESS SECURITY SYSTEMS PVT.LTD
+Office No.05, 3rd Floor,a Revati Arcade-II, Opposite to Kapil Malhar Society, Baner, Pune -411045, Maharashtra, India.
+Email: info@daccess.co.in
+Phone: 9370299634/+91 2041241256
+

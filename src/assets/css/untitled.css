@@ -1,0 +1,14 @@
+Event {
+  pointer-events: none;
+}
+
+.table-responsive {
+  scroll-behavior: auto;
+}
+
+.border.rounded {
+}
+
+.btn.btn-primary.border.rounded-circle {
+}
+

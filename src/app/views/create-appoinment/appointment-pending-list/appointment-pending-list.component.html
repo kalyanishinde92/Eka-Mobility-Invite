@@ -1,0 +1,451 @@
+
+<div class="modal" tabindex="-1" role="dialog"  [ngStyle]="{'display':display}">
+   <div class="modal-dialog" role="document">
+         <div class="modal-content" style="padding: 0px 30px;border-radius: 20px;">
+               <div class="modal-header" style="border: none;">
+                     <h5 class="modal-title">Reason of rejection</h5>
+               
+                   </div>
+       
+                 <textarea style="height:100px;width:auto;border:1px solid rgb(35, 35, 35);border-radius: 10px;text-align: left !important;" [(ngModel)]="remark">
+                  
+                 </textarea>
+         
+               <div class=" text-center mt-3 pt-3" style="border: none;padding-bottom: 30px;">
+                     <button class=" button1" type="button"   (click)="getLinkExpire()">Save</button>
+
+                     <button class="ml-2 button1" type="button"  (click)="onCloseHandled()" >Cancel</button>
+                   </div>
+      </div>
+       </div>
+</div>
+
+
+
+
+
+
+
+
+<div *ngIf="showVisiDeatails==false" class="container-fluid mt-4" style="width: 95%;">
+	
+   <div class="row">
+   
+   
+      
+      <div class="col-md-6 col-12">
+         
+         <h5 style="margin: 0px;padding: 0px;margin-left: 10px;margin-top: 30px !important;color:#0834C9;display: inline;">Invited approval list</h5>
+      </div>
+      <div class="col-md-6 col-12 mt-1" style="text-align: end;">
+   
+       
+   
+   
+      </div>
+   
+   </div>
+   
+   
+      <table class="table table-borderless table-responsive1 mt-3 ">
+         <thead style="background-color: #0036c8;color: #fff;">
+            <tr>
+               <th style="min-width: unset;">Sr.No</th>
+               <th>Visitor Name</th>
+               <!-- <th>Visitor Firm</th> -->
+               <!-- <th>Purpose of Meeting</th> -->
+               <th>Host Details</th>
+               <th>Visit Date</th>
+               <th>Visit Time</th>
+               <th>Covisitor</th>
+               <!-- <th style="text-align: right;">Approve/Reject</th> -->
+               <th >View</th>
+            </tr>
+         </thead>
+         <tbody>
+            <tr class="apoointment_tablerow" *ngFor="let item of pendingList | paginate: {itemsPerPage: 5, currentPage: page, totalItems: totalRecords } ; let i=index">
+               <td>{{(page-1) * 5 + i + 1}}</td>
+               <td style="line-height: 1.2;">{{item.visiName}} <br><small style="color: #b3b3b3;">{{item.visiCompany}}</small><br><small style="color: #b3b3b3;">{{item.visiMobileNo}}</small></td>
+               <!-- <td>{{item.visiCompany}}</td> -->
+               <!-- <td>{{item.purpose}}</td> -->
+                 <td  style="line-height: 1.2;">{{item.hostName}} <br><small style="color: #b3b3b3;">{{item.hostDeprt}}</small></td>
+               <td >
+                 <span *ngIf="item.appDatefrom==item.appDateTo ">
+                    {{item.appDatefrom | date:'dd-MM-yyyy'}}
+                 </span>
+                 <span *ngIf="item.appDatefrom!=item.appDateTo ">
+                    {{item.appDatefrom | date:'dd-MM-yyyy'}}&nbsp;to &nbsp;{{item.appDateTo | date:'dd-MM-yyyy'}}
+                 </span>
+              </td>
+               <td>
+                 <span *ngIf="item.appTimefrom!='1900-01-01T00:00:00'">
+                    {{item.appTimefrom | date:'hh:mm a'}}
+                 </span>
+                 <span *ngIf="item.appTimefrom=='1900-01-01T00:00:00'">
+                    --
+                 </span>
+                 
+              </td>
+              <td>{{item.covisitor[0].count}}</td>
+               <td>  
+                  
+                  
+                   <!-- <div style="text-align: right;">
+                 
+                      <img src="../assets/images/Icon awesome-check-circle.png"  class="check_icon" (click)="accept(item)" [disabled]="clicked">
+                      <img src="../assets/images/Icon ionic-md-close-circle.png"  class="check_icon" (click)="reject(item)" [disabled]="clicked">
+                   </div> -->
+
+                   <img src="assets/img/eye.png" alt="" style="height: 20px;margin-left: 10px;" (click)="getAcceptId(item)" >
+                </td>
+            </tr>
+         </tbody>
+      </table>
+      <pagination-controls (pageChange)="pageChanged($event)" (pageBoundsCorrection)="pageChanged($event)" maxSize="9" directionLinks="true" autoHide="true" responsive="true" previousLabel="Previous" nextLabel="Next" screenReaderPaginationLabel="Pagination" screenReaderPageLabel="page" screenReaderCurrentLabel="You're on page"> </pagination-controls>
+   
+
+   
+   
+   </div>
+
+
+
+
+
+
+
+
+
+<!-- <body>
+  <div class="container mt-5">
+    <div class="card">
+      <div class="card-header">
+        Appointment Approval Details
+      </div>
+      <div class="card-body">
+        <div class="row mb-4">
+        
+          <div class="col-md-4">
+            <div class="info-box">
+              <h6>Visitor Details</h6>
+              <p><strong>Name:</strong> Namrata Vetal</p>
+              <p><strong>Contractor:</strong> Tata Motors</p>
+              <p><strong>Contact:</strong> 9879654432</p>
+              <p><strong>Items:</strong> Laptop, Mobile, Mouse</p>
+              <p><strong>ID:</strong> Aadhar <a href="#"><i class="bi bi-download"></i></a></p>
+            </div>
+          </div>
+       
+          <div class="col-md-4">
+            <div class="info-box">
+              <h6>Host Details</h6>
+              <p><strong>Name:</strong> Amit Pawar</p>
+              <p><strong>Company:</strong> DAccess</p>
+              <p><strong>Branch:</strong> Branch Name</p>
+              <p><strong>Department:</strong> Department Name</p>
+              <p><strong>Contact:</strong> 9879654432</p>
+            </div>
+          </div>
+        
+          <div class="col-md-4">
+            <div class="info-box">
+              <h6>Appointment Details</h6>
+              <p><strong>Date:</strong> 23rd Jan, 2025</p>
+              <p><strong>Time:</strong> 10:00 AM</p>
+              <p><strong>Category:</strong> Site Visitor</p>
+              <p><strong>Purpose:</strong> Business Meeting</p>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+       
+          <div class="col-12">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Co-Visitor</th>
+                  <th>Contact No.</th>
+                  <th>Attachment</th>
+                  <th>View</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pratik Kale</td>
+                  <td>9879654432</td>
+                  <td>Aadhar Card</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col text-center">
+            <button class="btn approve-btn me-2">Approve</button>
+            <button class="btn reject-btn">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</body> -->
+
+
+
+
+
+<!-- <body>
+  <div class="container mt-5">
+    <div class="card">
+      <div class="card-header">
+        Appointment Approval Details
+      </div>
+      <div class="card-body">
+        <div class="row mb-4">
+      
+          <div class="col-md-4">
+            <div class="info-box text-center">
+              <img src="https://via.placeholder.com/50" alt="Visitor">
+              <h6 style="color: #0036c8;">Visitor Details</h6>
+              <p><strong>Name:</strong> Namrata Vetal</p>
+              <p><strong>Contractor:</strong> Tata Motors</p>
+              <p><strong>Contact:</strong> 9879654432</p>
+              <p><strong>Items:</strong> Laptop, Mobile, Mouse</p>
+              <p><strong>ID:</strong> Aadhar <a href="#"><i class="bi bi-download"></i></a></p>
+            </div>
+          </div>
+       
+          <div class="col-md-4">
+            <div class="info-box1 text-center">
+              <img src="assets/img/visitorimg.png" alt="Host" style="height: 30px;">
+              <h6 style="color: #2ae8d4;">Host Details</h6>
+              <p><strong>Name:</strong> Amit Pawar</p>
+              <p><strong>Company:</strong> DAccess</p>
+              <p><strong>Branch:</strong> Branch Name</p>
+              <p><strong>Department:</strong> Department Name</p>
+              <p><strong>Contact:</strong> 9879654432</p>
+            </div>
+          </div>
+         
+          <div class="col-md-4">
+            <div class="info-box2 text-center">
+              <img src="assets/img/appointmentimg.png" alt="Appointment" style="height: 30px;">
+              <h6 style="color: #0036c8;">Appointment Details</h6>
+              <p><strong>Date:</strong> 23rd Jan, 2025</p>
+              <p><strong>Time:</strong> 10:00 AM</p>
+              <p><strong>Category:</strong> Site Visitor</p>
+              <p><strong>Purpose:</strong> Business Meeting</p>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+        
+          <div class="col-12">
+            <table class="table" style="background-color: #eef2ff;">
+              <thead style="border: none;">
+                <tr style="border: none;">
+                  <th>Co-Visitor</th>
+                  <th>Contact No.</th>
+                  <th>Attachment</th>
+                  <th>View</th>
+                </tr>
+              </thead>
+              <tbody style="border: none;">
+                <tr>
+                  <td>Pratik Kale</td>
+                  <td>9879654432</td>
+                  <td>Aadhar Card</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col text-center">
+            <button class="btn approve-btn me-2">Approve</button>
+            <button class="btn reject-btn">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body> -->
+
+
+
+
+
+
+
+
+
+
+  
+<body *ngIf="showVisiDeatails==true" >
+  <div  *ngFor="let data of VisitorList" class="container mt-5" style="width: 95%;">
+    <div class="card">
+      <div class="card-header" style="font-weight: 400;">
+         <img src="assets/images/leftarrow.png" alt=""  height="30px" style="margin: 0px;padding: 0px;margin-bottom: 5px;"  (click)="goBackList()">
+        Invited Approval Details
+      </div>
+      <div class="card-body">
+        <div class="row mb-4">
+          <!-- Visitor Details -->
+          <div class="col-md-4">
+            <div style="background-color: #edf2ff;padding: 5px;  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+
+            
+            <div class="info-box">
+               <img src="assets/img/visitorimg3.png" alt="Host" style="height: 95px;">
+               <div style="margin-left: 10px;">
+                  <h6 style="color: #0036c8;">Visitor Details</h6>
+              <p> {{data.visiName}}</p>
+              <p> {{data.visiCompany}}</p>
+              <p> {{data.visiMobileNo}}</p>
+              <p> {{data.assets}}</p>
+              <p>
+                 <!-- {{data.idProof}}   -->
+
+                <ng-container [ngSwitch]="data.idProof">
+                  <span *ngSwitchCase="'AadhaarCard'">Aadhar Card</span>
+                  <span *ngSwitchCase="'PanCard'">Pan Card</span>
+                  <span *ngSwitchCase="'VoterId'">Voting Card</span>
+                  <span *ngSwitchCase="'DrivingLicence'">License</span>
+                  <!-- <span *ngSwitchDefault>Unknown</span> -->
+                </ng-container>
+              <p> {{data.idProofNumber}}   
+        
+                <img *ngIf="visitorImage!=''" src="assets/img/fi-sr-arrow-up.png" alt="" style="height: 20px;margin-left: 10px"  (click)="downloadImage()"></p>
+               </div>
+
+               
+             </div>
+             <div style="background-color: #aec3ff;color: #fff;padding: 8px;border-radius: 10px;">{{data.visiName}} <span *ngIf="covisitorListlength>0">+{{covisitorListlength}}</span></div>
+          </div>
+          </div>
+
+
+          <!-- <div class="col-md-4 mx-auto">
+            <div class="visitor-card">
+                <div class="profile-icon">
+                    <i class="fas fa-user fa-2x text-white"></i>
+                </div>
+                <div class="visitor-info">
+                    <h5>Visitor Details</h5>
+                    <p>Namrata Vetal</p>
+                    <p>Contractor</p>
+                    <p>Tata Motors</p>
+                    <p>9879654432</p>
+                    <p>Laptop, Mobile, Mouse</p>
+                    <p>Aadhar <i class="fas fa-eye icon"></i> <i class="fas fa-download icon"></i></p>
+                </div>
+                <div class="bottom-bar">
+                    Namrata Vetal +1
+                </div>
+            </div>
+        </div> -->
+          <!-- Host Details -->
+          <div class="col-md-4">
+            <div class="info-box1">
+              <img src="assets/img/visitorimg.png" alt="Host" style="height: 95px;">
+              <div style="margin-left: 10px;">
+                <h6 style="color: #2ae8d4;">Host Details</h6>
+                <p>{{data.hostName}}</p>
+                <p> {{data.hostCompName}}</p>
+                <p> {{data.hostBranch}}</p>
+                <p> {{data.hostDeprt}}</p>
+                <p> {{data.hostContactNo}}</p>
+              </div>
+            </div>
+          </div>
+          <!-- Appointment Details -->
+          <div class="col-md-4">
+          
+
+            <div class="info-box2">
+               <img src="assets/img/appointmentimg.png" alt="Host" style="height: 95px;">
+               <div style="margin-left: 10px;">
+                  <h6 style="color: #0036c8;">Appointment Details</h6>
+                  <!-- <p> 23rd Jan, 2025</p> -->
+                  <!-- {{ parseDate(data.entryDate) | date: 'd MMM, y' }}
+                  <br />
+                  <small style="color: #a8a8a8;">{{ parseTimeRange(data.entryDate) }}</small> -->
+                   <!-- <p> {{parseDate(data.appDatefrom) | date: 'd MMM, y'}}</p> -->
+                   <!-- <p>{{ parseDate(data.appDatefrom) ? (parseDate(data.appDatefrom) | date: 'd MMM, y') : 'Invalid Date' }}</p> -->
+                   <p *ngIf="appDatefrom==appDateTo">{{ data.appDatefrom | date: 'd MMM, y' }}</p>
+
+                   <p *ngIf="appDatefrom!=appDateTo">{{ data.appDatefrom | date: 'd MMM, y' }} to {{ data.appDateTo | date: 'd MMM, y' }} </p>
+
+                  <!-- <p>{{ parseTimeRange(data.entryDate) }}</p> -->
+                  <p *ngIf="appDatefrom==appDateTo">{{ parseTimeRange(data.entryDate) || 'Invalid Time' }}</p>
+
+                  <p>{{data.visiCategory}}</p>
+                  <p> {{data.purpose}}</p>
+               </div>
+             </div>
+          </div>
+        </div>
+        <div class="row">
+          <!-- Co-Visitor Details -->
+          <div  *ngIf="covisitorListlength > 0"  class="col-12">
+            <table class="table table1" style="background-color: #eef2ff;text-align: center; padding: 0px 20px;">
+              <thead>
+                <tr>
+                  <th class="th1">Co-Visitor</th>
+                  <th class="th1">Contact No.</th>
+                  <th class="th1">Id Proof</th>
+                  <th class="th1">Id Proof No.</th>
+                  <!-- <th class="th1">Attachment Name</th> -->
+                 
+                  <th  style="text-align: center;" class="th1">Download Attachment</th>
+                </tr>
+              </thead>
+              <tbody style="padding: 10px;margin: 10px;">
+                <tr *ngFor="let x of covisitorList">
+                  <td style="margin-left: 20px;">{{x.covisiName}}</td>
+                  <td>{{x.mobileNo}}</td>
+                  <!-- <td>{{x.co_IDProofID}}</td> -->
+                  <td>
+                    <ng-container [ngSwitch]="x.co_IDProofID">
+                      <span *ngSwitchCase="'AadhaarCard'">Aadhar Card</span>
+                      <span *ngSwitchCase="'PanCard'">Pan Card</span>
+                      <span *ngSwitchCase="'VoterId'">Voting Card</span>
+                      <span *ngSwitchCase="'DrivingLicence'">License</span>
+                      <!-- <span *ngSwitchDefault>Unknown</span> -->
+                    </ng-container>
+                  </td>
+                  
+                  <!-- <td>{{x.co_IDProofNumber}}</td> -->
+                  <td>{{ x.co_IDProofNumber }}</td> <!-- Now it shows the decrypted value -->
+                  <!-- <td>{{x.co_IDProofNumber}}</td> -->
+                  
+                  <td style="text-align: center;"> <img *ngIf="x.co_IDProofImage!=''"  src="assets/img/fi-sr-arrow-up.png" alt="" style="height: 20px;margin-left: 10px;"   (click)="downloadImage1(x.co_IDProofImage)"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col text-center">
+                             
+            <!-- <img src="../assets/images/Icon awesome-check-circle.png"  class="check_icon" (click)="accept(item)" [disabled]="clicked">
+            <img src="../assets/images/Icon ionic-md-close-circle.png"  class="check_icon" (click)="reject(item)" [disabled]="clicked"> -->
+            <button class="btn approve-btn me-2"  (click)="accept(item)" [disabled]="clicked">Approve</button>
+            <button class="btn reject-btn"  (click)="reject(item)" [disabled]="clicked">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+

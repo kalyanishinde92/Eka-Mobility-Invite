@@ -1,0 +1,876 @@
+<div class="wrapper d-flex align-items-stretch">
+  <nav id="sidebar" class="active">
+    <!-- <a href="" class="logo" style="curser:not"> -->
+      <div class="mt-1 pt-1 pb-3">
+        <span class="" >
+          <!-- <img src="../assets/images/Group 22.png"> -->
+          <!-- <img *ngIf="roleAs != 'SuperAdmin'" class="tab-width"  height="100px" [src]="image" /> -->
+          <img  style="margin-top:10px" *ngIf="roleAs != 'SuperAdmin'" class="tab-width"  height="130px" src="../assets/img/_2782890149008 (1) 3.png" />
+
+
+
+          <img  *ngIf="roleAs == 'SuperAdmin'" class="tab-width"  height="60px" src="../assets/images/Group 38.png" />
+        </span>
+      </div>
+      
+    <!-- </a> -->
+    <!-- <div class="box arrow-right">
+         This is a box with some content and an arrow on the right.
+         </div> -->
+
+    <ul class="list-unstyled components mb-4" *ngIf="roleAs != 'Security'">
+      <li class="side_menu" *ngIf="roleAs == 'Superdmin'">
+        <a [routerLink]="['/super-admin']" routerLinkActive="active">
+          <span class="">
+            <img src="../assets/images/Group 88.png" class="sidebar_new_icon" />
+          </span>
+          Super Admin</a>
+      </li>
+      <!-- <a routerLink="/dashboard" routerLinkActive="active">  <img src="../assets/images/Group 88.png" class="sidebar_new_icon" /> Dashboard</a> -->
+      <!-- <li class="side_menu" [ngClass]="{ 'hidden-class': visiCateStatus == '' }" *ngIf="(vms && roleAs == 'Admin' || vms && roleAs == 'BranchAdmin') ">
+        <a [routerLink]="['/auth/home']" routerLinkActive="active" class="display-inline">
+    
+            <img src="../assets/images/Group 88.png">
+  
+          Pratik</a
+        >
+      </li> -->
+     
+      <li class="side_menu"  [class.disabled]="visiCateStatus == ''"  *ngIf="(vms && roleAs == 'Admin' || vms && roleAs == 'BranchAdmin') ">
+        <a [routerLink]="['/auth/home']" routerLinkActive="active" class="display-inline">
+          <!-- <span class=""> -->
+         
+            <!-- <img src="../assets/img/dashboard2.png" height="20px" class="m-2" style="margin-right: 20px;"> -->
+            <img 
+            [src]="isDashboardActive ? '../assets/img/dashboard.png' : '../assets/img/dashboard2.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+          Dashboard</a
+        >
+      </li>
+
+
+
+
+      <li class="side_menu" [class.disabled]="visiCateStatus == ''"  *ngIf="vms && roleAs == 'Admin' ||  roleAs == 'BranchAdmin'">
+        <a [routerLink]="['/auth/personal-timeline']" routerLinkActive="active"  class="display-inline">
+          <!-- <span class=""> -->
+            <!-- <img src="../assets/images/Group 89.png" height="20px" class="m-2" style="margin-right: 20px;" /> -->
+         
+          <!-- </span> -->
+          <img 
+          [src]="UserDashboard ? '../assets/img/dashboard-panel 2.png' : '../assets/img/dashboard-panel 1.png'"
+          height="20px" 
+          class="m-2" 
+          style="margin-right: 20px;"
+        />
+        My Dashboard</a>
+      </li>
+
+      <!-- <li class="side_menu" *ngIf="(vms && roleAs == 'Admin' || vms && roleAs == 'BranchAdmin') && visiCateStatus != 'undefined' ">
+        <a [routerLink]="['/auth/home']" routerLinkActive="active">
+          <span class="">
+            <img src="../assets/images/Group 88.png" class="sidebar_new_icon" />
+          </span>
+          Dashboard1</a
+        >
+      </li> -->
+       <!-- <li class="side_menu" *ngIf="cms && roleAs == 'User'">
+        <a [routerLink]="['/auth/cms-dashboard']" routerLinkActive="active">
+          <span class="">
+            <img src="../assets/images/canteen-logo.png" class="sidebar_new_icon" />
+          </span>
+         Canteen Dashboard</a
+        >
+      </li> -->
+      <li class="side_menu" *ngIf="vms && roleAs == 'User'">
+        <a [routerLink]="['/auth/personal-timeline']" routerLinkActive="active"  class="display-inline">
+          <!-- <span class=""> -->
+            <!-- <img src="../assets/images/Group 89.png" height="20px" class="m-2" style="margin-right: 20px;" /> -->
+         
+          <!-- </span> -->
+          <img 
+          [src]="UserDashboard ? '../assets/img/dashboard.png' : '../assets/img/dashboard2.png'"
+          height="20px" 
+          class="m-2" 
+          style="margin-right: 20px;"
+        />
+          Dashboard</a>
+      </li>
+      <!-- <li class="side_menu" [ngClass]="{ 'hidden-class': visiCateStatus == '' }" *ngIf="cms && roleAs == 'User' ||cms && roleAs == 'Admin' || roleAs == 'BranchAdmin' || roleAs == 'CanteenVendor' ">
+        <a [routerLink]="['/auth/cms-dashboard']" routerLinkActive="active" class="display-inline">
+         
+            <img src="../assets/img/canteen.png" height="20px" class="m-2" style="margin-right: 20px;" />
+         
+         Canteen Dashboard</a
+        >
+      </li> -->
+      <li class="side_menu"
+      
+      [class.disabled]="!visiCateStatus.includes('P')"  *ngIf="vms && (roleAs == 'Admin' || roleAs == 'User' || roleAs == 'BranchAdmin')">
+        <a [routerLink]="['/auth/list']" routerLinkActive="active" class="display-inline">
+        
+          <img 
+          [src]="isInviteVisitorActive ? '../assets/img/add2.png' : '../assets/img/add.png'"
+          height="20px" 
+          class="m-2" 
+          style="margin-right: 20px;"
+        />
+          Invite Visitor</a
+        >
+      </li>
+      <!-- <li *ngIf="visiCateStatus == 'P'"  height="20px" 
+      class="m-2" 
+      style="margin-right: 20px;color: red;">P</li>
+
+
+      <li *ngIf="visiCateStatus == ''"  height="20px" 
+      class="m-2" 
+      style="margin-right: 20px;color: green">ptassdsd</li> -->
+
+      <li class="side_menu" [class.disabled]="!visiCateStatus.includes('P')"  *ngIf="vms && (roleAs == 'Admin' || roleAs == 'User' || roleAs == 'BranchAdmin')">
+        <a [routerLink]="['/auth/meeting']" routerLinkActive="active" class="display-inline">
+         
+            <img 
+            [src]="isMeetingActive ?   '../assets/img/Frame 187271.png' : '../assets/img/persontrack1.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+          <!-- </span> -->
+          Plan Internal Meeting</a >
+      </li>
+    
+      <!-- <li class="side_menu" [class.disabled]="visiCateStatus == ''"  *ngIf="roleAs == 'Admin' || roleAs == 'BranchAdmin' ">
+     
+           <a
+          [routerLink]="['/auth/masters/mainMaster']"
+          routerLinkActive="active" class="display-inline"
+        >    
+       
+            <img
+            [src]="Masters ? '../assets/img/keyyyy.png'  : '../assets/img/keyyyy.png'"
+            height="20px"
+            class="m-2"
+            style="margin-right: 20px;"
+          />
+          Base Data
+          </a
+        >
+      </li> -->
+
+      <!-- <li
+      class="side_menu"
+      *ngIf="roleAs === 'Admin' || roleAs === 'BranchAdmin' && visiCateStatus != '' "
+      [ngClass]="{'highlight': visiCateStatus === ''}"
+    >
+      <a
+        [routerLink]="['/auth/masters/mainMaster']"
+        routerLinkActive="active"
+        class="display-inline"
+        [class.disabled-link]="visiCateStatus === ''"
+        [ngStyle]="{ 'pointer-events': visiCateStatus === '' ? 'none' : 'auto' }"
+        [attr.tabindex]="visiCateStatus === '' ? -1 : 0"
+      >
+        <img
+          [src]="Masters ?   '../assets/img/key12345.png' : '../assets/img/keyyyy.png' " 
+          height="20px"
+          class="m-2"
+          style="margin-right: 20px;"
+        />
+        Master Data
+      </a>
+    </li> -->
+
+    <li
+    class="side_menu"
+    *ngIf="roleAs === 'Admin' || roleAs === 'BranchAdmin' && visiCateStatus != '' "
+    [ngClass]="{'highlight': visiCateStatus === ''}"
+    (click)="navigateToMaster()"
+  >
+    <a
+      [routerLink]="['/auth/masters/mainMaster']"
+      routerLinkActive="active"
+      class="display-inline"
+      [class.disabled-link]="visiCateStatus === ''"
+      [ngStyle]="{ 'pointer-events': visiCateStatus === '' ? 'none' : 'auto' }"
+      [attr.tabindex]="visiCateStatus === '' ? -1 : 0"
+     
+    >
+      <img
+        [src]="Masters ?   '../assets/img/key12345.png' : '../assets/img/keyyyy.png' " 
+        height="20px"
+        class="m-2"
+        style="margin-right: 20px;"
+      />
+      Master Data
+    </a>
+  </li>
+
+    <!-- <li
+  class="side_menu"
+  *ngIf="roleAs === 'Admin' || roleAs === 'BranchAdmin' && visiCateStatus != ''"
+  [ngClass]="{'highlight': visiCateStatus === ''}"
+>
+  <a
+    [routerLink]="['/auth/masters/mainMaster']"
+    routerLinkActive="active"
+    class="display-inline"
+    [class.disabled-link]="visiCateStatus === ''"
+  >
+    <img
+      [src]="Masters ? '../assets/img/key12345.png' : '../assets/img/keyyyy.png'"
+      height="20px"
+      class="m-2"
+      style="margin-right: 20px;"
+    />
+    Master Data
+  </a>
+</li> -->
+
+    
+
+
+    <!-- <li
+    class="side_menu"
+    [ngStyle]="{
+      'background-color': visiCateStatus === '' ? '#0037c7' : ''    }"
+    *ngIf="roleAs === 'Admin' || roleAs === 'BranchAdmin' && visiCateStatus == '' "
+  >
+    <a
+      [routerLink]="['/auth/masters/mainMaster']"
+      routerLinkActive="active"
+      class="display-inline"
+      [class.disabled-link]="visiCateStatus === ''"
+      [ngStyle]="{ 'pointer-events': visiCateStatus === '' ? 'none' : 'auto' }"
+      [attr.tabindex]="visiCateStatus === '' ? -1 : 0"
+    >
+      <img
+        [src]="Masters ? '../assets/img/keyyyy.png' : '../assets/img/keyyyy.png'"
+        height="20px"
+        class="m-2"
+        style="margin-right: 20px;"
+      />
+      Base Data
+    </a>
+  </li> -->
+
+  
+      <li class="side_menu" [class.disabled]="visiCateStatus == ''"  *ngIf="roleAs == 'Admin' || roleAs == 'User' || roleAs == 'BranchAdmin' || roleAs == 'CanteenVendor'">
+        <a [routerLink]="['/auth/reports']" routerLinkActive="active" class="display-inline">
+          <!-- <span class=""> -->
+            <!-- <img src="../assets/img/pie-chart.png" height="20px" class="m-2" style="margin-right: 20px;" /> -->
+            <img 
+            [src]="isReportActive ? '../assets/img/pie-chart2.png' : '../assets/img/pie-chart.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+          <!-- </span> -->
+          Reports</a
+        >
+      </li>
+      <!-- <li class="side_menu" [class.disabled]="visiCateStatus == ''"  *ngIf="vms && (roleAs == 'Admin' || roleAs == 'BranchAdmin')">
+        <a
+          [routerLink]="['person-tracking']"
+          routerLinkActive="active" class="display-inline"
+        >
+      
+          <img 
+          [src]="ispersonTrackingActive ? '../assets/img/Group 1000003413 1.png'  : '../assets/img/Group 1000003414 1 (1).png' "
+          height="18px" 
+          class="m-2" 
+          style="margin-right: 20px;"
+        />
+          Person Tracking
+        </a>
+      </li> -->
+      <li class="side_menu" [class.disabled]="visiCateStatus == ''"  *ngIf="vms && (roleAs == 'Admin' || roleAs == 'BranchAdmin')">
+        <a
+          [routerLink]="['/auth/setting/black-visitor']"
+          routerLinkActive="active" class="display-inline"
+        >
+      
+          <img 
+          [src]="isBlacklistActive ? '../assets/img/blacklist2.png' : '../assets/img/blacklist.png'"
+          height="20px" 
+          class="m-2" 
+          style="margin-right: 20px;"
+        />
+          Blacklist
+        </a>
+      </li>
+
+
+      <li class="side_menu" [class.disabled]="visiCateStatus == ''"  *ngIf="vms && (roleAs == 'Admin' || roleAs == 'BranchAdmin')">
+        <a
+          [routerLink]="['/auth/visitor-history']"
+          routerLinkActive="active" class="display-inline"
+        >
+      
+          <img 
+          [src]="visitorHistoryActive ? '../assets/img/time-past 1.png' : '../assets/img/blacklist.png'"
+          height="20px" 
+          class="m-2" 
+          style="margin-right: 20px;"
+        />
+          Visitor History
+        </a>
+      </li>
+    
+    
+    </ul>
+    <ul class="list-unstyled components mb-4" *ngIf="roleAs == 'Security'">
+
+<!-- dashboard -->
+<li class="side_menu" >
+  <!-- <a [routerLink]="['/auth/un-visitor']" routerLinkActive="active"> -->
+    <a [routerLink]="['/auth/security/security-dashboard']" routerLinkActive="active">
+    <!-- <span class="" > -->
+      <!-- <img
+        src="../assets/images/Group 3058.png"
+        class="sidebar_new_icon"
+      />  -->
+      <!-- <img
+      src="../assets/img/Unschedule Visitor.png"
+      class="sidebar_new_icon" height="20px" class="m-2" style="margin-right: 20px;"
+    />  -->
+
+    <img 
+    [src]="SecurityDashboard ? '../assets/img/dashboard.png' : '../assets/img/dashboard2.png'"
+    height="20px" 
+    class="m-2" 
+    style="margin-right: 20px;"
+  />
+    <!-- </span>  -->
+     Dashboard
+  </a>
+</li>
+ <!-- dashboard -->
+
+
+      <li class="side_menu" *ngIf="unScheduledReq=='Yes'">
+        <!-- <a [routerLink]="['/auth/un-visitor']" routerLinkActive="active"> -->
+          <a [routerLink]="['/auth/list/appoinment']" routerLinkActive="active">
+          <!-- <span class="" > -->
+            <!-- <img
+              src="../assets/images/Group 3058.png"
+              class="sidebar_new_icon"
+            />  -->
+            <img 
+            [src]="WalkinVisitor ? '../assets/img/add2.png' : '../assets/img/add.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+          <!-- </span>  -->
+          Walk-In Visitor
+        </a>
+      </li>
+ <!-- <li class="side_menu" *ngIf="unScheduledApproval=='Yes'">
+        <a 
+        [routerLink]="['/auth/security/print-pass']" routerLinkActive="active" >
+        
+          
+            <img 
+            [src]="WalkingList ? '../assets/img/duration-alt 3.png' : '../assets/img/duration-alt 2.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+        
+           Waiting Lists
+        </a>
+      </li> -->
+
+      <li class="side_menu" *ngIf="unScheduledApproval == 'Yes'">
+        <a 
+          [routerLink]="['/auth/security/print-pass']" 
+          routerLinkActive="active"
+          #rla="routerLinkActive"
+          class="d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center">
+            <img 
+              [src]="WalkingList ? '../assets/img/duration-alt 3.png' : '../assets/img/duration-alt 2.png'"
+              height="20px" 
+              class="m-2" 
+              style="margin-right: 10px;"
+            />
+            Waiting Lists
+          </div>
+          <span  
+            class="count-badge3" 
+            [ngStyle]="{
+              'background-color': rla.isActive ? '#fff' : '#0037c7',
+              'color': rla.isActive ? '#0037c7' : '#fff'
+            }"
+            style="margin-right: 8px;"
+          >
+           {{WalkinCountList}}
+          </span>
+        </a>
+      </li>
+      
+
+      <!-- <li class="side_menu"  >
+        <a
+          [routerLink]="['/auth/security/search-visitor']"
+          routerLinkActive="active"
+        >
+      
+            <img 
+            [src]="PlannedVisitor ? '../assets/img/communication-skills2.png' : '../assets/img/communication-skills.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+       
+          Planned Visitor
+          
+        </a>
+      
+      </li> -->
+
+      <!-- <li class="side_menu">
+        <a [routerLink]="['/auth/security/search-visitor']" routerLinkActive="active" class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center">
+            <img 
+              [src]="PlannedVisitor ? '../assets/img/communication-skills2.png' : '../assets/img/communication-skills.png'"
+              height="20px" 
+              class="m-2" 
+              style="margin-right: 10px;"
+            />
+            Planned Visitor
+          </div>
+          <span  class="count-badge3" style=" margin-right: 8px;">12</span>
+        </a>
+      </li> -->
+
+      <li class="side_menu">
+        <a 
+          [routerLink]="['/auth/security/search-visitor']" 
+          routerLinkActive="active"
+          #rla="routerLinkActive"
+          class="d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center">
+            <img 
+              [src]="PlannedVisitor ? '../assets/img/communication-skills2.png' : '../assets/img/communication-skills.png'"
+              height="20px" 
+              class="m-2" 
+              style="margin-right: 10px;"
+            />
+            Planned Visitor
+          </div>
+          <span  
+            class="count-badge3" 
+            [ngStyle]="{
+              'background-color': rla.isActive ? '#fff' : '#0037c7',
+              'color': rla.isActive ? '#0037c7' : '#fff'
+            }"
+            style="margin-right: 8px;"
+          >
+            {{PlannedCountList}}
+          </span>
+        </a>
+      </li>
+      
+      
+        
+      <!-- <li class="side_menu">
+        <a 
+        [routerLink]="['/auth/security/print-pass']" routerLinkActive="active" >
+        
+            <img src="../assets/img/Print Pass.png" height="20px" class="m-2" style="margin-right: 20px;"/> 
+         
+        
+           Print Pass 
+        </a>
+      </li> -->
+      <li class="side_menu">
+        <a [routerLink]="['/auth/security/out-pass']" routerLinkActive="active">
+          <!-- <span class="" > -->
+            <!-- /auth/create-appoinment -->
+          
+            <img 
+            [src]="VisiInsights ? '../assets/img/visiInsights-off1.png' : '../assets/img/visiInsights-off.png'"
+            height="20px" 
+            class="m-2" 
+            style="margin-right: 20px;"
+          />
+          <!-- </span> -->
+          Visitor Insights
+        </a>
+      </li>
+      <!-- <li class="side_menu">
+        <a
+          [routerLink]="['/auth/security/periodic-visitor']"
+          routerLinkActive="active"
+        >
+        
+            <img
+              src="../assets/img/Periodic.png"
+              height="20px" class="m-2" style="margin-right: 20px;"
+            />
+         
+          Periodic Punching 
+        </a>
+      </li> -->
+      <!-- <li class="side_menu">
+        <a
+          [routerLink]="['/auth/security/re-print_pass']"
+          routerLinkActive="active"
+        >
+        
+            <img src="../assets/img/re-print.png"  height="20px" class="m-2" style="margin-right: 20px;" />
+    
+           Re-Print Pass 
+        </a>
+      </li> -->
+      <!-- <li class="side_menu">
+        <a
+          [routerLink]="['/auth/log-register']"
+          routerLinkActive="active"
+        >
+      
+            <img src="../assets/img/log-Register.png" height="20px" class="m-2" style="margin-right: 20px;" />
+  
+           Log Register
+        </a>
+      </li> -->
+      <!-- <li class="side_menu" >
+            <a href="#">
+            <span class="">
+            <img src="../assets/images/Group 2608.png" class="sidebar_new_icon">
+            </span> 
+            <label style="color: #4196e0;">
+               Report
+            </label>
+           </a>
+         </li> -->
+    </ul>
+  </nav>
+  <div id="content" class="responsivetabview">
+    <nav class="navbar navbar-expand-lg navbar-light vms_navbar">
+      <div class="container-fluid pb-2" style="background-color: #fff;padding: 10px 16px;box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);">
+        <!-- <button type="button" id="sidebarCollapse" class="btn btn-primary">
+               <i class="fa fa-bars"></i>
+               <span class="sr-only">Toggle Menu</span>
+               </button> -->
+        <a class="nav-link">
+          <!-- <img src="../assets/images/Alle viz.png"  height="60px"/> -->
+          <h5 style="color: #0834C9;margin-bottom: -0.5rem;">{{this.compName}}</h5>
+          <p style="color: #AEAEAE;margin: 0px;padding: 0px;">{{this.NewbranchName}} </p>
+        </a>
+        <button
+          class="btn btn-dark d-inline-block d-lg-none ml-auto"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="fa fa-bars"></i>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarSupportedContent" style="text-align: -webkit-center;">
+          <!-- <div class="col-xl-3 col-md-3 col-lg-3 col-3 ml-2"></div> -->
+          
+            <!-- <div class="col-xl-6 col-md-8 col-lg-6 col-12 devicewidth ulClass" *ngIf="roleAs == 'Security'">
+               <div class="row ml-2">
+               
+                  <div class="col-xl-3 col-md-3 col-lg-3 col-3 appointment_row_new12 text-center ml-2 pl-2"  title="Go To In-Premises">
+                    <span style="font-size: 15px;color: #fff;font-weight: bold;margin-top: 10px;">Today Visitor 
+                         In-Premises</span>
+                 </div>
+                 <div  *ngIf="inPremisesCount!=0" class="col-xl-3 col-md-3 col-lg-3 col-3 appointment_row_new13 text-center" style="margin-left: -14px;cursor: pointer;" title="Go To In-Premises" (click)="gotoInpremises()">
+                    <span style="
+                    font-size: 40px;
+                    color: rgb(134, 133, 133);">{{inPremisesCount}}</span>
+                 </div>
+                 <div *ngIf="inPremisesCount==0" class="col-xl-3 col-md-3 col-lg-3 col-3 appointment_row_new13 text-center" style="margin-left: -14px;cursor: pointer;" title="Go To In-Premises" (click)="gotoInpremises1()">
+                  <span style="
+                  font-size: 40px;
+                  color: rgb(134, 133, 133);">{{inPremisesCount}}</span>
+               </div>
+               
+                
+                  <div  class="col-xl-3 col-md-3 col-lg-3 col-3 appointment_row_new21 text-center ml-2 pl-2"  title="Go to Visitor Details">
+                    <span style="font-size: 15px;color: #fff;font-weight: bold;margin-top: 10px;"> 
+                         Today's Total Visited Visitor</span>
+                 </div>
+                 <div *ngIf="visitorVisited!==0" class="col-xl-3 col-md-3 col-lg-3 col-3 appointment_row_new13 text-center" style="margin-left: -14px;cursor: pointer;" title="Go to Visitor Details" (click)="gotoVisiDetails()">
+                    <span style="
+                    font-size: 40px;
+                    color: rgb(134, 133, 133);">{{visitorVisited}}</span>
+                 </div>
+                 <div *ngIf="visitorVisited==0" class="col-xl-3 col-md-3 col-lg-3 col-3 appointment_row_new13 text-center" style="margin-left: -14px;cursor: pointer;" title="Go to Visitor Details" (click)="gotoVisiDetails1()">
+                  <span style="
+                  font-size: 40px;
+                  color: rgb(134, 133, 133);">{{visitorVisited}}</span>
+               </div>
+                
+               </div> 
+            </div> -->
+        
+          <ul class="nav navbar-nav ml-auto tab-table" style="text-align: end;background: #EBF0FF;border-radius: 24px;padding: 12px 12px;">
+            <!-- <li class="nav-item  ">
+              <a class="nav-link" href="#">
+                <img
+                  src="../assets/images/Group 335.png"
+                  style="width: 40px; height: auto"
+                />
+              </a>
+            </li> -->
+            <div class="notification " *ngIf="vms && roleAs != 'Security'" style="cursor: pointer;"  >
+              <!-- <img src="../assets/images/Group 335.png" alt="bell"> -->
+              <img *ngIf="roleAs!='SuperAdmin'" src="/assets/img/sharelink.png" alt="shre"  title="Invite Visitor" data-toggle="modal" data-target="#exampleModal9"  height="20px" class="mt-2" style="cursor: pointer;margin-left: 10px;">
+
+             
+             
+              <img *ngIf="roleAs!='SuperAdmin'" src="/assets/img/notifications_none.png" title="Go to Approval" (click)="gotoApproval()" alt="bell" height="20px" class="mt-2" style="cursor: pointer;margin-left: 20px;">
+              
+              <span *ngIf="roleAs != 'SuperAdmin'" class="badge">{{notifyCount}}</span>
+            </div>
+
+                     <img src="/assets/img/profile.png" alt="bell" height="20px" class="mt-2" style="cursor: pointer;">
+                     <!-- <span class="text-left  mt-1"><strong>Welcome :<span style="font-weight: 700;color: black;"> {{ empName }}</span></strong><br> -->
+                   
+                     <!-- <strong class="text-left " style="color: red;">{{ roleAs }}</strong></span> -->
+                
+            <li class="nav-item dropdown" style="margin-top: 5px;">
+              <a
+                class="nav-link "
+                href="#"
+                id="navbarDropdownMenuLink"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <!-- <img
+                  src="assets/images/profile.png"
+                  width="45"
+                  height="45"
+                  class="rounded-circle img-thumbnail"
+                  style="margin-left: 40px;"
+                /> -->
+                <img
+                src="assets/img/arrowdown.png" 
+              
+                height="20"
+              />
+              </a>
+              
+              <div
+                class="dropdown-menu drp_menu"
+                aria-labelledby="navbarDropdownMenuLink" style="border-radius: 0;"
+              >
+                <!-- <a class="dropdown-item"  [routerLink]="['/auth/edit-profile']">View Profile</a>
+                          <hr style="width: 80%;margin-top: 0rem;margin-bottom: 0rem;"> -->
+                <!-- <a
+                  class="dropdown-item chng_pss"
+                  [routerLink]="['/change-password']"
+                  >Change Password</a
+                >
+                <hr style="width: 80%; margin-top: 0rem; margin-bottom: 0rem" />
+                <a class="dropdown-item chng_pss" href="#" (click)="logout()"
+                  >Logout</a
+                > -->
+
+                <div class="profile-container">
+                  <h3 class="profile-title" style="margin-left: 21px;">Profile</h3>
+                  <div class="profile-menu">
+                    <ul>
+                      <li class="menu-item ">
+                        <!-- <i class="fas fa-user"></i> Admin -->
+                        <img src="assets/img/profile.png" alt="" height="25px"> <a style="margin-left: 10px;word-break: break-word;">{{roleAs}}</a> 
+                      </li>
+                      <li class="menu-item">
+                        <!-- <i class="fas fa-envelope"></i> Email Id -->
+                       <!-- <img src="assets/img/mail.png" alt="" height="25px"> <a style="margin-left: 10px;">{{NewUser_NameName}}</a>  -->
+                       <img src="assets/img/mail.png" alt="" height="25px"> <a style="margin-left: 10px;word-break: break-word;;">{{NewUser_NameName}}</a> 
+                      </li>
+                      <!-- <li class="menu-item">
+                        <i class="fas fa-question-circle"></i> Help
+                      </li> -->
+                      <li class="menu-item">
+                        <!-- <i class="fas fa-key"></i> Change Password --> 
+                        <img src="assets/img/changepass.png" alt="" height="25px"> <a style="margin-left: 10px;"
+                        [routerLink]="['/change-password']"
+                        >Change Password</a
+                      >
+                      </li>
+                      <li class="menu-item">
+                        <!-- <i class="fas fa-sign-out-alt"></i> Logout -->
+                        <img src="assets/img/logout.png" alt="" height="25px"> <a style="margin-left: 10px;cursor: pointer;" class="menu-item" href="#" (click)="logout()"
+                        >Logout</a>
+                     
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                
+              </div>
+            
+             
+
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- <div class="hLine mt-2"></div> -->
+    <!-- <h1>Hello</h1> -->
+    <router-outlet></router-outlet>
+  </div>
+</div>
+<!-- <app-sidebar></app-sidebar> -->
+
+
+
+
+
+ <!-- If Register Notdone show popup -->
+
+
+   <!-- Button trigger modal -->
+   <button type="button" style="display: none;" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+    Launch demo modal
+    </button>
+    
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+      <div class="d-flex justify-content-end mr-2">
+        <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"> -->
+              <img src="assets/img/fi-sr-cross-circle.png" alt="" class="close"  data-toggle="modal" data-target="#exampleModal" style="height: 24px;padding: 0px 5px;padding-top: 4px;">
+        <!-- <span aria-hidden="true">&times;</span> -->
+        <!-- </button> -->
+      </div>
+      <div class="modal-header justify-content-center position-relative" style="border: none;padding: 0;">
+  
+        <h5 class="modal-title " id="exampleModalLabel" style="color: black;">Incomplete!</h5>
+      </div>
+    
+      <!-- <div class="modal-footer justify-content-center position-relative" style="border: none;"> -->
+              <div class="modal-body text-center mb-3">
+              <!-- <p>Your company has been registered successfully.</p> -->
+              <p style="color: red;">The basic onboarding process is still pending with the Admin team and is mandatory, so you cannot proceed until it is completed. !!!</p>
+        <button style="cursor: pointer;padding-bottom: 20px;" type="button" class="btn btn-primary" style="background-color: #0035c8;padding: 7px 35px;" data-dismiss="modal" >OK</button>
+      </div>
+      </div>
+    </div>
+    </div>
+    
+  
+  
+   <!-- If Register Notdone show popup -->
+  
+
+
+
+
+
+
+   <!-- pop up msg for Invitation send -->
+
+   
+
+
+
+<!-- 
+<button  type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal9">
+  Launch demo modal
+  </button> -->
+  
+<!-- Modal -->
+<!-- Modal -->
+<div class="modal fade" id="exampleModal9" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document" style="max-width: 700px; width: 100%;">
+    <div class="modal-content" style="border-radius: 10px; overflow: hidden;">
+      <div class="invite-header d-flex justify-content-between align-items-center" 
+           style="background-color: #0035c8; color: white; padding: 1.5rem; font-size: 1.5rem; font-weight: bold;">
+        <span>Share Invite Link</span>
+        <!-- data-bs-dismiss="modal" aria-label="Close" -->
+        <!-- <img
+        src="assets/img/closeicon.png"
+        class="btn-close"
+        style="height: 30px; cursor: pointer;"
+        data-bs-dismiss="modal"
+        alt="Close"
+      /> -->
+
+      <img src="assets/img/closeicon.png" alt="" class="close"  data-toggle="modal" data-target="#exampleModal9" style="height: 30px; cursor: pointer;">
+      
+   
+        <!-- <img src="assets/img/closeicon.png " class="btn-close" alt=""   (click)="closeModal()"  style="height: 30px;"> -->
+        <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                style="background-color: white; border-radius: 50%; padding: 0.4rem;"></button> -->
+      </div>
+      <div class="invite-body" style="padding: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem;">
+        <div class="invite-form" style="flex: 1;">
+          <p style="color: #6c757d; margin-bottom: 1rem;">
+            Enable the visitor to schedule their own appointment with you !!!
+          </p>
+          <label for="visitorInfo" class="form-label fw-semibold" style="margin-bottom: 0.5rem; display: block;">
+            Visitor's email Id 
+          </label>
+          <!-- <input type="text" class="form-control mb-3" id="visitorInfo" placeholder="Enter Email Id "
+                 style="border-radius: 8px; margin-bottom: 1rem;" [(ngModel)]="UserData"> -->
+                 <form #emailForm="ngForm" (ngSubmit)="sendInvite(emailForm)">
+                  <input
+                    type="email"
+                    name="visitorInfo"
+                    class="form-control mb-3"
+                    id="visitorInfo"
+                    placeholder="Enter Email Id"
+                    style="border-radius: 8px; margin-bottom: 1rem;"
+                    [(ngModel)]="UserData"
+                    required
+                    email
+                    #visitorInfo="ngModel"
+                  />
+                  
+                  <div *ngIf="isFieldInvalid(visitorInfo)" class="text-danger">
+                    <div *ngIf="hasError(visitorInfo, 'required')">
+                      Email is required.
+                    </div>
+                    <div *ngIf="hasError(visitorInfo, 'email')">
+                      Please enter a valid email address.
+                    </div>
+                  </div>
+                
+                  <button data-toggle="modal" data-target="#exampleModal9" type="submit" [disabled]="emailForm.invalid" style="background-color: #0035c8; border: none; border-radius: 10px; padding: 0.75rem 2rem; font-weight: bold; color: white;">Send Invite</button>
+                </form>
+                
+                
+                
+          <!-- <button class="btn btn-invite" (click)="SendInvite()"  data-toggle="modal" data-target="#exampleModal9"
+                  style="background-color: #0035c8; border: none; border-radius: 10px; padding: 0.75rem 2rem; font-weight: bold; color: white;">
+            Send Invite
+          </button> -->
+        </div>
+
+        <!-- Optional image section -->
+        
+        <div class="invite-image" style="flex: 1; max-width: 150px;">
+          <img src="assets/img/girllink.png" alt="Illustration" style="width: 100%;">
+        </div>
+       
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+   <!-- pop up msg for Invitation send -->
+
+  
+  

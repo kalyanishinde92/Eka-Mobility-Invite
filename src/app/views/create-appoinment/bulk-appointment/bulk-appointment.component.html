@@ -1,0 +1,111 @@
+<div class="container-fluid mt-2" style="width: 95%;">
+	<!-- <div class="modal-dialog modal-xl">
+   <div class="modal-content">
+   -->
+	<!-- Modal body -->
+	<div class="modal-body">
+		<div  class="row" style="background-color:  #0035c8;padding: 10px;">
+			<!-- <div class="col-12 appointment_row_new pt-4  pr-3">
+				<button type="button" class="close" (click)="goBack()"><img src="../assets/images/BackBtn.png" class="close_icon"></button>
+				<div class="row">
+					<div class="col-md-6 col-12">
+						<div class="mb-2"> <span class="create_apt_title">Branch Master</span> </div>
+					</div>
+				</div> -->
+                <div class="col-md-6 col-12">
+                    <img src="assets/images/leftarrow.png" alt=""  height="30px" style="margin: 0px;padding: 0px;margin-bottom: 8px;"  (click)="goBack()">
+                    <h5 style="margin: 0px;padding: 0px;margin-left: 10px;margin-top: 30px !important;color:#fff;display: inline;">Visitor Bulk Upload</h5>
+                </div>
+                <div class="col-md-6 col-12 mt-1" style="text-align: end;">
+                    <!-- <button class="btn btn_addnew" (click)
+                    ="addNew()"> <img src="assets/images/plus.png" style="cursor: pointer;height: 20px;" ><span style="color:  #8F9BBA;
+            ;">Add New</span></button> -->
+                </div>
+       <!-- </div> -->
+      </div>
+
+      <div class="row" >
+      <div class="col-lg-12 col-md-12  col-12" style="background-color: white;padding-left: 29px;">
+       
+            <div class="row justify-content-md-left " style="margin-top: 30px;">
+                <!-- <div class="col-lg-4 col-md-4"></div> -->
+                <div class="col-lg-12" >
+
+                      <!-- branch -->
+                <div class="col-lg-4" *ngIf="roleName=='Admin'" style="padding: 0;margin: 0;">
+ 
+                    <label   for=" visitor-company">Select a branch to upload bulk visitor data. </label><img  src="../assets/images/asterisk.png" class="req_icon">
+                    <select class="form-control visi_form"  (change)="selectBranch1($event)">
+                       <option value="" >--Select--</option>
+                       <option *ngFor="let data of branchList" value="{{data.branchID}}">{{data.branchName}}</option>
+                    </select>
+                    <!-- <div class="validation-errors">
+                       <ng-container *ngFor="let validation of validation_messages.branch">
+                          <div class="error-message" *ngIf="addAppointmentForm.get('branch')?.hasError(validation.type) && (addAppointmentForm.get('branch')?.dirty || addAppointmentForm.get('branch')?.touched)">
+                             {{ validation.message }}
+                          </div>
+                       </ng-container>
+                    </div> -->
+                    <!-- <input type="text" class="form-control visi_form"  placeholder="Enter Branch"  formControlName="branch"> -->
+                 </div>
+                 
+                 <div class=" col-lg-4" style="padding: 0;margin: 0;" *ngIf="roleName=='BranchAdmin'">
+                    
+                     <label for=" visitor-company">The Branch to upload bulk visitor data.</label><img src="../assets/images/asterisk.png" class="req_icon">
+                    <input type="text" class="form-control visi_form" readonly [(ngModel)]="branchName">
+                 </div>
+                 <!-- branch -->  
+                    <!-- 1 -->
+                    <div class="mt-3">
+                    <h6 for="email" class="mstr_label" style="font-weight: 400;display: inline;">Select the file for bulk uploading</h6>
+                   
+                    <!-- <img style="margin-left: 20px;" src="../assets/img/fi-sr-file.png"  height="20">
+                    <input type="file" (change)=incomingfile($event) >
+                    <img style="margin-left: 20px;" src="../assets/img/fi-sr-arrow-up.png"  height="20"> -->
+
+                    <!-- neww -->
+                  
+
+                    <!-- Hidden file input -->
+                    <input type="file" #fileInput (change)="incomingfile($event)" accept="image/*" style="display: none;">
+                
+                    <!-- Arrow icon -->
+                    <!-- <img style="margin-left: 20px;" src="../assets/img/fi-sr-arrow-up.png" height="20"> -->
+                    <a [href]="fileurl" target="_blank" download="AppoinmentBulkUpload.xlsx" title="Download Sample File">
+                        <img src="../assets/img/fi-sr-arrow-up.png" height="20" alt="download" style="margin-left: 20px;cursor: pointer;">
+
+                    </a>
+
+                    <img style="margin-left: 20px; cursor: pointer;" src="/assets/img/uparrow.jpg" height="20" (click)="triggerFileInput()">
+                        <!-- neww -->
+                   
+                    <p style="color: #b7b7b7;" *ngIf="filnm==null">File Name</p>
+                    <p style="color: #b7b7b7;" *ngIf="filnm!=null">{{filnm}}</p>              
+                </div>
+                <!-- <div class="col-lg-4"></div> -->
+
+              
+            </div>
+
+
+            
+            <div class="row justify-content-center mt-5 mb-3 margintop">
+                <div style="text-align: left;margin-left: 30px;" class="col-lg-12 col-md-12 col-12 mb-2" >
+                    <!-- <button class="button1"  *ngIf="filterlist.length==0" (click)="onSubmit()">Save</button>  -->
+                    <button type="button"  style="padding: 6px 40px;background-color: #0036c8;border-radius: 8px;"  id="btnexcel" *ngIf="filterlist.length==0"  class="btn btn-primary " (click)="UploadBulk()">Submit</button>
+                    <!-- <button type="button"  style="padding: 6px 40px;background-color: #0036c8;border-radius: 8px;" *ngIf="filterlist.length!=0"  class="btn btn-primary " (click)="update()">Update</button> -->
+                        <!-- <button class="button1"  *ngIf="filterlist.length!=0" (click)="update()"> Update</button> -->
+                        <!-- <button class="button1 ml-2"  (click)="Cancel()">Cancel</button> -->
+                        <button style="padding: 6px 40px;border-radius: 8px;color: #0036c8" class="btn btn-outline-primary  ml-4"  (click)="Cancel()">Cancel</button>
+                </div>
+            </div>
+           
+      
+      
+   </div>
+			
+         </div>
+   </div>
+ </div>
+ </div>
+ 

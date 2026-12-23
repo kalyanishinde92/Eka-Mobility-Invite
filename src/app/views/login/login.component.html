@@ -1,0 +1,410 @@
+<!-- <div class="container-fluid main_login">
+   <div class="row justify-content-end pt-5 main_row">
+      <div class="col-lg-3 col-md-6 col-sm-7 col-12 align-self-start main_col">
+         <div class="">
+            <div class="login-comps pt-5 pb-5">
+               <div class="row justify-content-center">
+                  <div class="col-lg-11 col-md-9 col-sm-10 col-12 text-center">
+                     <span class="text-center">Welcome to Alleviz </span><br>
+                     <span class="text-center">Please login to continue</span>
+                  </div>
+               </div>
+               <form class="pt-5" [formGroup]="loginForm" autocomplete="off" class="container" (submit)="loginUser()">
+                  <div class="form-group">
+                     <label for="email" class="label_text mt-1">Login Id</label>
+                     <input type="text" class="form-control" id="txtloginId"  name="txtloginId" formControlName="UserName">
+                     <div class="validation-errors"> 
+                        <ng-container *ngFor="let validation of validation_messages.UserName">
+                            <div class="error-message" *ngIf="loginForm.get('UserName')?.hasError(validation.type) && (loginForm.get('UserName')?.dirty || loginForm.get('UserName')?.touched)">
+                                 {{ validation.message }}
+                              </div>
+                        </ng-container>
+                      </div>
+                  </div>
+                  <div class="form-group pt-2 pb-4">
+                     <label for="pwd" class="label_text">Password</label>
+                     <input type="password" class="form-control" id="password-field"  name="pswd" formControlName="Password">
+                     <span ><i toggle="#password-field" class="fa fa-eye toggle-password field-icon " style="font-size:20px;font-family:FontAwesome!important;"></i></span>
+                     <div class="validation-errors"> 
+                        <ng-container *ngFor="let validation of validation_messages.Password">
+                            <div class="error-message" *ngIf="loginForm.get('Password')?.hasError(validation.type) && (loginForm.get('Password')?.dirty || loginForm.get('Password')?.touched)">
+                                 {{ validation.message }}
+                              </div>
+                        </ng-container>
+                      </div>
+                  </div>
+                  <button type="submit" class="btn btn_login p-2">Login</button>
+               </form>
+            </div>
+         </div>
+      </div>
+   </div>
+</div> -->
+
+
+
+<!-- new last commented code is below -->
+
+<div *ngIf="userService.isSubmited" class="container-fluid bg-white" style="width: 85%; height: 100vh; display: flex; flex-direction: column; text-align: center; justify-content: center; align-items: center;">
+   <img style="height: auto; width: 20%;" src="assets/img/Group 1000003139 (2) 1.png" class="req_icon"><br>
+   <h2 style="font-weight: 600;">Error</h2><br>
+   <h2>{{userService.isSubmited}}</h2>
+</div>
+
+
+<!-- <div class="container-fluid vh-100 d-flex align-items-center justify-content-center" style="padding: 0px 60px;">
+    <div class="row w-100 bg-white py-3" style="border-radius: 15px;"> -->
+        
+        <!-- Left Image Section -->
+        <!-- <div class="col-md-6 d-none d-md-block bg-light d-flex align-items-center justify-content-center p-0"> -->
+        <!-- <div class="col-md-6 text-center bg-white p-0">
+            <img src="assets/img/Group 812.png" alt="Illustration" class="cover-img">
+        </div> -->
+
+
+        <!-- Right Form Section -->
+        <!-- <div class="col-md-6 d-flex flex-column align-items-center justify-content-center bg-white">
+            <div class="text-left mb-4">
+                <div class="d-flex" style="justify-content: space-between;">
+                    
+                    <img src="assets/img/KSH_logo-1.png" alt="Smart Gate Logo" class="mb-2" style="height: 70px;">
+                </div>
+                <h5>Welcome to Visitors Management System</h5>
+
+                <form class="w-100 mt-3" [formGroup]="loginForm" autocomplete="off" (submit)="loginUser()">
+                    <div class="form-group mb-3">
+                        <input type="email" class="form-control" placeholder="Enter your email" id="txtloginId"
+                            name="txtloginId" formControlName="UserName" required>
+
+                    </div>
+                    <div class="mt-4 form-group mb-0 position-relative">
+                        
+                        <input type="password" class="form-control" id="password-field" name="pswd"
+                            formControlName="Password" placeholder="Enter your Password">
+                        <span><i toggle="#password-field" class="fa fa-eye toggle-password field-icon"
+                                style="font-size:20px;font-family:FontAwesome!important;"></i></span>
+                    </div>
+                    <div class="text-right">
+                        <a (click)="ForgotPass()" style="cursor: pointer;color: #0056df;"
+                            class=" end-0 me-3 mt-2 text-decoration-none">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn  loginbtn mt-4">Login</button>
+                </form>
+                <div class="text-left mt-3">
+                    <p>By continuing, you agree to Smart Gate's <a style="cursor: pointer;color: #0033b2;"
+                            data-toggle="modal" data-target="#exampleModal">Conditions of <br> Use</a> and <a
+                            style="cursor: pointer;color: #0033b2;" data-toggle="modal"
+                            data-target="#exampleModal1">Privacy Notice</a>.</p>
+                    <b>Version: V1.2</b>
+                  
+                   
+                </div>
+            </div>
+            <div class="d-flex justify-content-end align-items-end w-100">
+                <img src="assets/img/_2782890149008.png" alt="Smart Gate Logo" class="mb-2" style="height: 80px;">
+            </div>
+            
+        </div> -->
+    <!-- </div>
+</div> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Modal -->
+<!-- <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Conditions of Use</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: justify;">
+
+
+
+                These Terms and Conditions ("Terms") govern your use of the Smartgate ("Visitors Management System"),
+                provided by Daccess Security System PVT. LTD, Baner, Pune ("Company," "we," "us," or "our"). By
+                accessing or using our Smartgate software, you ("User," "Host," or "Visitor") agree to comply with and
+                be bound by these Terms. If you do not agree to these Terms, please do not use the Smartgate.
+                <br><br>
+                <b>1. Use of the Smartgate</b>
+                <br>
+                Eligibility: You must be at least 18 years of age to use the Smartgate.By using the system, you
+                represent and warrant that you are at least 18 years old.
+                Authorized Users: The Smartgate may be used by both hosts (organization administrators) and visitors.
+                Hosts are responsible for managing and approving visitors, while visitors are responsible for providing
+                accurate personal details during the check-in process.
+                <br> License to Use: We grant you a limited, non-exclusive, non-transferable license to use the
+                Smartgate for its intended purposes. You may not copy, modify, distribute, sell, or reverse-engineer the
+                Smartgate.
+
+                <br><br>
+                <b>2. Visitor Responsibilities</b>
+                <br>
+                Accuracy of Information: Visitors must provide accurate, up-to-date information when signing in or
+                scheduling a visit, including but not limited to name, contact details, company affiliation, and purpose
+                of visit. <br>
+                Compliance with Policies: Visitors must comply with all applicable laws, regulations, and the host’s
+                policies, including security or safety procedures while on the premises.
+                No Unauthorized Access: Visitors must not attempt to bypass any security features of the Smartgate or
+                attempt to access areas of the premises without authorization.
+                <br><br>
+                <b>3. Host Responsibilities</b>
+                <br>
+                Management of Visitors: Hosts are responsible for approving, denying, and monitoring visitor requests.
+                Hosts must ensure that the Smartgate is used in accordance with their organization’s security, safety,
+                and privacy policies.
+                <br> Account Information: Hosts are responsible for maintaining the confidentiality of their login
+                credentials and ensuring that their account is only accessed by authorized individuals. <br>
+                Compliance with Regulations: Hosts must ensure that visitor management processes are in compliance with
+                applicable data protection and privacy laws, including but not limited to GDPR, CCPA, and other local
+                regulations.
+                <br><br>
+                <b>4. Data Collection and Privacy</b>
+                <br>
+                Data Collected: We collect personal information from visitors and hosts, such as name, email address,
+                phone number, and visit details, for the purpose of managing visits and ensuring security.
+                <br> Data Use: Personal information will be used solely for the purpose of providing and improving the
+                Smartgate and ensuring the safety and security of the premises.
+                <br>Data Protection: We employ reasonable security measures to protect your data from unauthorized
+                access. Please refer to our Privacy Policy for more details on how we handle your personal information.
+                <br><br>
+                <b>5. Prohibited Activities</b>
+                <br>
+                You agree not to:
+                Use the Smartgate for any unlawful, fraudulent, or harmful purpose.
+                Distribute any malware, viruses, or other harmful software through the Smartgate.
+                Access or attempt to access accounts or data not belonging to you.
+                Interfere with or disrupt the Smartgate or servers in any way.
+                Use the Smartgate to harass, threaten, or harm others.
+                <br><br>
+                <b>6. Termination</b>
+                <br>
+                We may suspend or terminate your access to the Smartgate at any time, without prior notice, if we
+                determine that you have violated these Terms or engaged in illegal, unethical, or harmful behavior. Upon
+                termination, your right to use the Smartgate will immediately cease, and you must stop all use of the
+                system.
+                <br><br>
+                <b>7. Intellectual Property</b>
+                <br>
+                Ownership: All intellectual property rights, including copyrights, trademarks, and trade secrets,
+                associated with the Smartgate are owned by <b> DACCESS SECURITY SYSTEMS PVT.LTD</b>.
+                No Transfer of Rights: Nothing in these Terms grants you any rights in the Smartgate except for the
+                limited license to use the software as described above.
+                <br><br>
+                <b>8. Limitation of Liability</b>
+                <br>
+                To the fullest extent permitted by law, <b> DACCESS SECURITY SYSTEMS PVT.LTD</b> is not liable for any
+                indirect, incidental, special, or consequential damages arising out of or related to your use of the
+                Smartgate,including but not limited to loss of data, business interruption, or personal injury, even if
+                we were advised of the possibility of such damages.
+                <br><br>
+                <b>9. Indemnification</b>
+                <br>
+                You agree to indemnify, defend, and hold harmless <b> DACCESS SECURITY SYSTEMS PVT.LTD</b>, its
+                officers, directors, employees, and affiliates from any claims, losses, liabilities, or damages,
+                including legal fees, arising out of or related to your use of the Smartgate or violation of these
+                Terms.
+                <br><br>
+                <b>10. Governing Law</b>
+                <br>
+                These Terms will be governed by and construed in accordance with the laws , without regard to its
+                conflict of law principles. Any disputes arising under or in connection with these Terms shall be
+                subject to the exclusive jurisdiction of the courts.
+                <br><br>
+                <b>11. Modifications to the Terms</b>
+                <br>
+                We may update these Terms at any time by posting the revised version on our website or within the
+                Smartgate platform. The revised Terms will become effective immediately upon posting. It is your
+                responsibility to review the Terms periodically to stay informed about any updates.
+                <br><br>
+                <b>12. Contact Us</b>
+                <br>
+                If you have any questions or concerns regarding these Terms or your use of the Smartgate, please contact
+                us at:
+                <br> <br>
+                <b>DACCESS SECURITY SYSTEMS PVT.LTD</b> <br>
+
+                Office No.05, 3rd Floor,a Revati Arcade-II, Opposite to Kapil Malhar Society, Baner, Pune -411045,
+                Maharashtra, India.
+                <br>
+                Email: <a href="">info@daccess.co.in</a> <br>
+                Phone: 9370299634/+91 2041241256
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">I Agree</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+
+<!-- <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Privacy Policy</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: justify;">
+
+
+
+                We value and respect your privacy. This Privacy Policy explains how we collect, use, and protect your
+                personal information when you use our Smart Gate (Visitor Management System) software. By using our
+                software, you agree to the practices described in this policy.
+                <br> <br>
+                <b>1. Information We Collect</b><br>
+                We collect and process the following types of personal information:
+                <br>
+                <b>Visitor Information:</b> When visitors sign in, we collect personal details such as:
+                <br>
+                Name
+                <br>
+                Email address<br>
+                Phone number<br>
+                Company or organization<br>
+                Purpose of visit<br>
+                Date and time of visit<br>
+                ID verification (if applicable)<br>
+                <b> Host Information:</b> We collect information related to the hosts who are involved in the visitor
+                approval and management process, including:<br>
+                Host name<br>
+                Email address<br>
+                Department/organization<br>
+                <b> Usage Data:</b> We automatically collect data related to your use of the VMS software, including IP
+                addresses, browser type, device type, and other diagnostic data.
+                <br><br>
+                <b>2. How We Use Your Information</b> <br>
+                We use your information for the following purposes:
+                <br>
+                -To manage visitor check-ins and approvals.<br>
+                -To track visitor history and provide reports.<br>
+                -To ensure security and safety within the premises.<br>
+                -To send notifications and alerts related to appointments, approvals, or visits.<br>
+                -To improve the functionality and user experience of the Visitor Management System.<br>
+                <br>
+                <b>3. Data Sharing and Disclosure</b> <br>
+                We do not share your personal information with third parties except in the following circumstances:
+                <br>
+                <b>Service Providers:</b> We may share your information with trusted third-party service providers who
+                assist us in operating our services (e.g., cloud hosting providers, email service providers). These
+                parties are contractually obligated to protect your data and use it only to perform services on our
+                behalf.
+                <br>
+                <b>Legal Requirements:</b> We may disclose your personal information if required by law or to protect
+                our rights, comply with legal processes, or respond to requests from government authorities.
+                <br><br>
+                <b>4. Data Security</b> <br>
+                We implement reasonable security measures to protect your personal information from unauthorized access,
+                alteration, disclosure, or destruction. However, no method of electronic transmission or storage is 100%
+                secure, and we cannot guarantee the absolute security of your data.
+                <br><br>
+                <b> 5. Data Retention</b><br>
+                We retain your personal information for as long as necessary to fulfill the purposes outlined in this
+                Privacy Policy, including for legal, accounting, or reporting requirements. When no longer needed, your
+                information will be securely deleted.
+                <br><br>
+                <b>6. Your Rights and Choices</b> <br>
+                You have the following rights regarding your personal information:
+                <br>
+                -Access: You may request a copy of the personal information we hold about you.<br>
+                -Correction: You may request corrections to any inaccuracies in your personal information.<br>
+                -Deletion: You may request that we delete your personal information, subject to any legal
+                obligations.<br>
+                -Opt-Out: You can opt-out of receiving marketing or promotional communications from us by following the
+                unsubscribe instructions in the email or contacting us directly.
+                To exercise these rights, please contact us at <a href="">info@daccess.co.in</a>
+                <br><br>
+                <b>7. Cookies and Tracking Technologies</b> <br>
+                We use cookies and similar tracking technologies to enhance the functionality of our software, improve
+                user experience, and analyze usage patterns. You can choose to disable cookies in your browser settings,
+                but this may affect your ability to use certain features of our system.
+                <br><br>
+                <b>8. Children’s Privacy</b> <br>
+                Our SamrtGate application is not intended for use by children under the age of 13. We do not knowingly
+                collect personal information from children. If we learn that we have collected personal information from
+                a child under 13, we will take steps to delete that information.
+                <br><br>
+                <b> 9. Changes to This Privacy Policy</b> <br>
+                We may update this Privacy Policy from time to time. When we make changes, we will revise the
+                "01-01-2025" at the top of this page. We encourage you to review this policy periodically for any
+                updates. Continued use of the software after any changes constitutes your acceptance of the revised
+                Privacy Policy.
+                <br><br>
+                <b> 10. Contact Us</b> <br>
+                If you have any questions or concerns about this Privacy Policy or how we handle your personal
+                information, please contact us at: <br>
+                <br>
+                <b> DACCESS SECURITY SYSTEMS PVT.LTD</b> <br>
+                Office No.05, 3rd Floor,a Revati Arcade-II, Opposite to Kapil Malhar Society, Baner, Pune -411045,
+                Maharashtra, India.<br>
+                Email: <a href="">info@daccess.co.in</a> <br>
+                Phone: 9370299634/+91 2041241256
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">I Agree</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+
+
+<!-- If Register Notdone show popup -->
+
+
+<!-- Button trigger modal -->
+<!-- <button style="display: none;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+    Launch demo modal
+</button> -->
+
+<!-- Modal -->
+<!-- <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="d-flex justify-content-end mr-2">
+                <img src="assets/img/fi-sr-cross-circle.png" alt="" class="close" data-dismiss="modal"
+                    aria-label="Close" style="height: 24px;padding: 0px 5px;padding-top: 4px;">
+            </div>
+            <div class="modal-header justify-content-center position-relative" style="border: none;padding: 0;">
+
+                <h5 class="modal-title " id="exampleModalLabel" style="color: black;">Incomplete!</h5>
+            </div>
+
+            <div class="modal-body text-center mb-3">
+                <p style="color: red;">The basic onboarding process is still pending with the Admin team and is
+                    mandatory, so you cannot proceed until it is completed. !!!</p>
+                <button style="cursor: pointer;padding-bottom: 20px;" type="button" class="btn btn-primary"
+                    style="background-color: #0035c8;padding: 7px 35px;" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+
+<!-- If Register Notdone show popup -->
