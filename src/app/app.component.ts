@@ -123,6 +123,8 @@ export class AppComponent {
               return;
             }
             this.userService.visitorEmail=res[0].visitorEmail;
+            this.userService.inviteBranchID = res[0].branchID;
+            this.userService.inviteBranchName = res[0].branchName;
             console.log("GetUserNameandPassByUserID==", res);
             // sessionStorage.setItem('userIDNew',res[0].userID)
             this.userService.respUserId = res[0].userID;

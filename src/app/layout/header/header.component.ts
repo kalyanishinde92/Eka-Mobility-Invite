@@ -523,7 +523,8 @@ sendInvite(form: any): void {
 
   let data = {
     UserID: this.empno,
-    VisitorMail: this.UserData
+    VisitorMail: this.UserData,
+    BranchID: this.SessionbranchID
   };
 
   this.dataService.createRecord("Login/CallOtherApiAsync_for_Invite", data).subscribe(res => {

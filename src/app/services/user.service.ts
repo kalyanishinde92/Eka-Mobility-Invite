@@ -69,6 +69,8 @@ export class UserService {
   userIDNew: string;
   isSubmited: string = '';
   visitorEmail: string;
+  inviteBranchID: any;
+  inviteBranchName: string;
   respUserId: any
 
 

@@ -796,6 +796,17 @@ body{
           padding: 7px 40px;
           border-radius: 10px;
       }
+      .btn_submit_resp{
+          width: 250px;
+          max-width: 100%;
+      }
+      @media screen and (max-width: 576px) {
+        .btn_submit_resp{
+          width: 100%;
+          padding: 10px 16px;
+          touch-action: manipulation;
+        }
+      }
       .btn_save1{
           background-color: #0036c8;
           color: #fff;
@@ -1141,4 +1152,34 @@ body{
 .form-check-label {
   cursor: pointer;
   line-height: 22px;
+}
+
+/* page width and mobile layout */
+.page-wrap { width: 85%; }
+.welcome-row { background-color: #fff; padding: 20px; }
+
+.it-asset-row { display: flex; align-items: flex-start; }
+.it-asset-field { flex: 1 1 0; min-width: 0; margin-right: 8px; }
+.it-asset-field label { display: block; white-space: nowrap; }
+.it-asset-remove { flex: 0 0 24px; margin-top: 36px; }
+
+input[type="date"].visi_form,
+input[type="time"].visi_form { min-height: 38px; }
+
+.photo-box { max-width: 320px; margin-left: auto; margin-right: auto; }
+.photo-preview { width: 100%; height: auto; }
+.photo-box ::ng-deep video { width: 100%; height: auto; }
+
+@media screen and (max-width: 767px) {
+  .page-wrap { width: 100%; }
+  .welcome-row { padding: 12px 0; }
+  .visi_form { font-size: 16px; } /* stops iOS zooming on focus */
+  .table-responsive1 { display: block; overflow-x: auto; }
+}
+
+/* phones: stack asset name and serial no. */
+@media screen and (max-width: 576px) {
+  .it-asset-row { flex-direction: column; align-items: stretch; }
+  .it-asset-field { flex: 0 0 auto; width: 100%; margin: 0 0 8px; }
+  .it-asset-remove { flex: 0 0 auto; align-self: flex-end; margin-top: 0; }
 }

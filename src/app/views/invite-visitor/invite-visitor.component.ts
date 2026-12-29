@@ -126,6 +126,8 @@
     newuserId: any;
     visitorPhoto: string = '';          // base64 data URL sent to API
     cameraError: string = '';
+    dateError: string = '';
+    timeError: string = '';
     isSubmitting: boolean = false;
     // with your other fields
     isDetecting = false;
@@ -140,7 +142,6 @@
       height: { ideal: 480 },
       facingMode: 'user'                // front camera on mobile
     };
-    cameraUnavailable = false;   // true when camera can't start on this device
     constructor(
       private fb: FormBuilder,
       private dataservice: DataService,
@@ -338,6 +339,10 @@
           type: 'minlength',
           message: 'Mobile Number must be minimum 10 digit long.',
         },
+        {
+          type: 'pattern',
+          message: 'Please enter Valid Contact No.',
+        },
       ],
       gender: [
         {
@@ -471,7 +476,7 @@
         designation: new FormControl(''),
         address: new FormControl(''),
         gender: new FormControl('M', Validators.required),
-        mobileNumber: new FormControl('', Validators.required),
+        mobileNumber: new FormControl('', [Validators.required, Validators.pattern(/^(?!0{10}$).*$/)]),
         visitorEmail: new FormControl(
           '',
           Validators.compose([
@@ -588,6 +593,17 @@
 
       console.log('Form value:', this.addAppointmentForm.value.visitorEmail); // ✅ will now show correct
       this.addAppointmentForm.get('visitorEmail')?.disable();
+
+      // Branch comes from the invite link (GetUserNameandPassByUserID)
+      if (this.userService.inviteBranchID) {
+        const inviteBranch = this.userService.inviteBranchID;
+        this.addAppointmentForm.get('branch')?.setValue(inviteBranch);
+        this.selectedBranch = inviteBranch;
+        this.branch_ID = inviteBranch;
+        this.getConferenceDetails1(inviteBranch);
+        this.getDepartmentList1(inviteBranch);
+        this.getAccessPointList1(inviteBranch);
+      }
 
       this.addAppointmentForm.get('IsITAssetApprovalRequired')?.valueChanges.subscribe((checked: boolean) => {
         if (checked) {
@@ -814,6 +830,8 @@
     selectBranch(event: any) {
       debugger
       this.selectedBranch = event.target.value
+      this.branch_ID = this.selectedBranch
+      this.addAppointmentForm.patchValue({ conferenceId: '', AccessPointID: '' })
 
       this.getConferenceDetails1(this.selectedBranch);
       this.getDepartmentList1(this.selectedBranch)
@@ -896,10 +914,10 @@
         var branchId: any = this.branch_ID;
       }
       else if (this.roleName == 'User') {
-        var branchId: any = this.SessionbranchID;
+        var branchId: any = this.selectedBranch || this.SessionbranchID;
       }
       else if (this.roleName == 'BranchAdmin') {
-        var branchId: any = this.SessionbranchID;
+        var branchId: any = this.selectedBranch || this.SessionbranchID;
       }
       else {
         // var empID:any = this.empno;
@@ -1047,7 +1065,12 @@
           //console.log(selectData);
           this.branch_ID = selectData[0]?.branchID;
           this.branchName = selectData[0]?.branchName;
-          if (this.roleName === 'Admin') {
+          const chosenBranch = this.selectedBranch || this.userService.inviteBranchID;
+          if (chosenBranch) {
+            this.branch_ID = chosenBranch;
+            this.addAppointmentForm.controls.branch.setValue(chosenBranch);
+          }
+          else if (this.roleName === 'Admin') {
             // this.addAppointmentForm.controls.branch.setValue(this.branch_ID);
 
           }
@@ -1410,18 +1433,39 @@
 
     // neew pratikk
     selectFromDate(event) {
-      const fromDate = new Date(event.target.value);
-      const today = new Date();
+      const value: string = event.target.value;
+      this.dateError = '';
+      this.timeError = '';
 
-      // Check if the selected date is in the past
-      if (fromDate < today) {
-        this.fromDate = this.datePipe.transform(today, 'yyyy-MM-dd');
-      } else {
-        this.fromDate = this.datePipe.transform(fromDate, 'yyyy-MM-dd');
+      // "min" is ignored by some mobile browsers, so check here as well
+      if (value && value < this.getTodayString()) {
+        this.dateError = 'Past date cannot be selected.';
+        this.toastr.error(this.dateError);
+        this.addAppointmentForm.patchValue({ fromDt: '', toDt: '' });
+        return;
       }
 
-      this.addAppointmentForm.controls.toDt.setValue(this.fromDate);
+      this.fromDate = value;
+      this.addAppointmentForm.controls.toDt.setValue(value);
+      this.validateMeetingTime();
       // this.getConferenceDetails();
+    }
+
+    private getTodayString(): string {
+      return this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    }
+
+    // Clears the time and shows an error if it has already passed today
+    private validateMeetingTime(): boolean {
+      this.timeError = '';
+      const { fromDt, fromTime } = this.addAppointmentForm.value;
+      if (fromDt === this.getTodayString() && fromTime && fromTime < moment().format('HH:mm')) {
+        this.timeError = 'Past time cannot be selected.';
+        this.toastr.error(this.timeError);
+        this.addAppointmentForm.patchValue({ fromTime: '', ToTime: '' });
+        return false;
+      }
+      return true;
     }
 
     selectToDate(event) {
@@ -1440,6 +1484,7 @@
 
     selecfromTime(event) {
       const fromTime = event.target.value;
+      if (!this.validateMeetingTime()) { return; }
 
       //set toTime as +1 hr of fromTime
       if (fromTime) {
@@ -1459,17 +1504,7 @@
       }
 
 
-      // old mehod
-      const strTime = fromTime + ':' + '00';
-      const today = new Date();
-
-      const selectedTime = new Date(this.todayDt + 'T' + strTime);
-
-      if (selectedTime < today) {
-        this.frtime = this.datePipe.transform(today, 'yyyy-MM-ddTHH:mm:ss');
-      } else {
-        this.frtime = this.todayDt + 'T' + strTime;
-      }
+      this.frtime = this.todayDt + 'T' + fromTime + ':00';
 
       this.getConferenceDetails();
     }
@@ -1648,6 +1683,7 @@
       }
 
       // Basic fields
+      if (isEmpty(f.branch) || f.branch == 0) { this.toastr.error('Branch is required'); return; }
       if (isEmpty(f.visitorName)) { this.toastr.error('Your Name is required'); return; }
       if (isEmpty(f.companyName)) { this.toastr.error('Company Name is required'); return; }
       if (isEmpty(f.gender)) { this.toastr.error('Gender is required'); return; }
@@ -1658,12 +1694,27 @@
       if (isEmpty(f.toDt)) { this.toastr.error('To Date is required'); return; }
       if (isEmpty(f.visiCatID)) { this.toastr.error('Category is required'); return; }
       // if (!this.visitorPhoto) { this.toastr.error('Visitor photo is required'); return; }
-      if (!this.visitorPhoto && !this.cameraUnavailable) {
-    this.toastr.error('Visitor photo is required');
-    return;
-  }
-      if (!f.mobileNumber || f.mobileNumber.length < 10) {
+      if (!this.visitorPhoto) { this.toastr.error('Visitor photo is required'); return; }
+      if (!f.mobileNumber || f.mobileNumber.length < 10 || /^0+$/.test(f.mobileNumber)) {
         this.toastr.error('Please enter Valid Contact No...!'); return;
+      }
+
+      // Past date / time are not allowed
+      if (this.roleName != 'Security') {
+        if (f.fromDt < this.getTodayString()) {
+          this.dateError = 'Past date cannot be selected.';
+          this.toastr.error(this.dateError);
+          return;
+        }
+        // time left at its default: move it up to now, the visitor never picked it
+        if (this.addAppointmentForm.get('fromTime')?.pristine && f.fromDt === this.getTodayString()) {
+          f.fromTime = moment().format('HH:mm');
+          f.ToTime = moment().add(1, 'hour').format('HH:mm');
+          this.addAppointmentForm.patchValue({ fromTime: f.fromTime, ToTime: f.ToTime });
+          this.frtime = this.todayDt + 'T' + f.fromTime + ':00';
+        }
+        if (isEmpty(f.fromTime)) { this.toastr.error('Meeting Time is required'); return; }
+        if (!this.validateMeetingTime()) { return; }
       }
 
       // Date / time checks, then save()
@@ -1907,7 +1958,7 @@
       else if (this.roleName != 'Admin' && this.roleName != 'Security') {
         var empID: any = this.empno;
         this.selectedEmployeeName1 = empID
-        var branchId: any = this.branch_ID;
+        var branchId: any = this.addAppointmentForm.value.branch;
         this.addAppointmentForm.value.department = this.deptID
         if (this.visiCat === 'Yes') {
           this.addAppointmentForm.value.autherityPerson = "0"
@@ -2298,29 +2349,17 @@
     }
 
   uploadVisitorPhoto(appId: number, photo: Blob) {
-    const send = (blob: Blob) => {
-      const form = new FormData();
-      form.append('Filedata', blob, 'visitor_photo.jpg');
-      form.append('Covisiid', '0');
-      form.append('AppID', String(appId));
-      this.dataservice
-        .createRecord1('Appointment/InsertVisitorImg?UserID=' + this.userId, form)
-        .subscribe(
-          (r) => console.log('Visitor photo uploaded', r),
-          () => this.toastr.error('Visitor photo upload failed')
-        );
-    };
-
-    if (photo) { send(photo); return; }
-    if (!this.cameraUnavailable) { return; }
-
-    // camera unavailable: send blank white JPEG
-    const canvas = document.createElement('canvas');
-    canvas.width = 200; canvas.height = 200;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, 200, 200);
-    canvas.toBlob(b => send(b), 'image/jpeg');
+    if (!photo) { return; }
+    const form = new FormData();
+    form.append('Filedata', photo, 'visitor_photo.jpg');
+    form.append('Covisiid', '0');
+    form.append('AppID', String(appId));
+    this.dataservice
+      .createRecord1('Appointment/InsertVisitorImg?UserID=' + this.userId, form)
+      .subscribe(
+        (r) => console.log('Visitor photo uploaded', r),
+        () => this.toastr.error('Visitor photo upload failed')
+      );
   }
 
     GetUnScheduledApprovalCheck() {
@@ -2567,6 +2606,9 @@
 
       else if (element1.value == "") {
         this.toastr.error('Please enter CoVisitor Contact No.');
+      }
+      else if (/^0+$/.test(element1.value)) {
+        this.toastr.error('Please enter Valid CoVisitor Contact No.');
       }
       else if (this.CovisiBlack == true) {
         this.toastr.error('The existing visitor has already been added to the blacklist...!');
@@ -3102,6 +3144,11 @@
           const maleRadio = document.getElementById('gender') as HTMLInputElement;
           const femaleRadio = document.getElementById('fgender') as HTMLInputElement;
           const otherRadio = document.getElementById('other') as HTMLInputElement;
+
+          if (/^0+$/.test(element2?.value.trim())) {
+            this.toastr.error('Please enter Valid CoVisitor Contact No.');
+            return;
+          }
 
           // Retrieve form data
           const data = {
@@ -5603,27 +5650,18 @@
   }
 handleInitError(error: WebcamInitError): void {
   console.warn('Camera not available:', error?.message);
-  this.useBlankPhoto();
-}
-private useBlankPhoto(): void {
   this.stopFaceDetectionLoop();
-  const canvas = document.createElement('canvas');
-  canvas.width = 320;
-  canvas.height = 240;
-
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  this.visitorPhoto = canvas.toDataURL('image/jpeg');
-  this.image1 = this.DataURIToBlob(this.visitorPhoto);
-
-  this.webcamImage = null;
-  this.cameraError = '';        // no red message
-  this.cameraUnavailable = true;
   this.onCamera = false;
-  this.strCam = false;
-  this.web_Image = true;        // show preview and Retake button
+  this.strCam = true;           // show Start Camera again so the visitor can retry
+
+  const name = error?.mediaStreamError?.name;
+  if (name === 'NotAllowedError') {
+    this.cameraError = 'Camera permission denied. Please allow camera access and try again.';
+  } else if (name === 'NotFoundError') {
+    this.cameraError = 'No camera found. A device with a camera is required.';
+  } else {
+    this.cameraError = 'Unable to start camera. Please try again.';
+  }
 }
 
 // ---- multiple-face detection (runs against the live camera feed) ----
@@ -5697,7 +5735,6 @@ ngOnDestroy(): void {
     this.web_Image = true;
     this.onCamera = false;
     this.strCam = false;
-    this.cameraUnavailable = false;
   }
     // handleInitError(error: WebcamInitError): void {
     //   this.onCamera = false;
@@ -5735,7 +5772,6 @@ ngOnDestroy(): void {
       this.capturePic = false;
       this.strCam = true;
       this.cameraError = '';
-      this.cameraUnavailable = false;
     }
     stopCamera() {
       this.stopFaceDetectionLoop();
